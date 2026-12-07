@@ -2,14 +2,15 @@ syntax = "proto3";
 
 package pfm.v1;
 
+import "pfm/v1/user_profile_service.proto";
+
 option go_package = "github.com/sorobanerp/pfm-contracts/gen/go/pfm/v1;pfmv1";
 option java_multiple_files = true;
 option java_outer_classname = "TenantAdminServiceProto";
 option java_package = "com.sorobanerp.pfm.v1";
 
 // ============================================================================
-// Tenant Admin Service (US-12 — Painel SaaS Admin)
-// Governança e gestão de tenants, planos, assinaturas e métricas agregadas.
+// Tenant Admin Service (Single-Owner PF / PJ SaaS Governance — v2.0.0)
 // Autorização exigida: PLATFORM_ADMIN
 // Zero-Trust: Nenhum dado financeiro sensível (PII, saldos contábeis, extratos)
 // é exposto através deste serviço (conforme PostgreSQL RLS e LGPD).
@@ -19,7 +20,7 @@ enum SubscriptionPlan {
   SUBSCRIPTION_PLAN_UNSPECIFIED = 0;
   SUBSCRIPTION_PLAN_FREE = 1;
   SUBSCRIPTION_PLAN_INDIVIDUAL_PRO = 2;
-  SUBSCRIPTION_PLAN_FAMILY_PLUS = 3;
+  SUBSCRIPTION_PLAN_BUSINESS_PJ = 3;
 }
 
 enum SubscriptionStatus {
@@ -28,19 +29,22 @@ enum SubscriptionStatus {
   SUBSCRIPTION_STATUS_ACTIVE = 2;
   SUBSCRIPTION_STATUS_PAST_DUE = 3;
   SUBSCRIPTION_STATUS_SUSPENDED = 4;
+  SUBSCRIPTION_STATUS_CRYPTO_SHREDDED = 5;
 }
 
 message TenantSummary {
   string tenant_id = 1;
-  string name = 2;
-  SubscriptionPlan plan = 3;
-  SubscriptionStatus status = 4;
-  int32 max_members = 5;
-  int32 max_cards = 6;
-  int32 monthly_pdf_quota = 7;
-  int32 used_pdf_quota = 8;
-  string created_at = 9;
-  string updated_at = 10;
+  string owner_user_id = 2;
+  AccountHolderType holder_type = 3;
+  string document_hash = 4;
+  string display_name = 5;
+  SubscriptionPlan plan = 6;
+  SubscriptionStatus status = 7;
+  int32 max_cards = 8;
+  int32 monthly_pdf_quota = 9;
+  int32 used_pdf_quota = 10;
+  string created_at = 11;
+  string updated_at = 12;
 }
 
 message ListTenantsRequest {
@@ -64,10 +68,9 @@ message ChangeTenantPlanRequest {
 message ChangeTenantPlanResponse {
   string tenant_id = 1;
   SubscriptionPlan plan = 2;
-  int32 max_members = 3;
-  int32 max_cards = 4;
-  int32 monthly_pdf_quota = 5;
-  string updated_at = 6;
+  int32 max_cards = 3;
+  int32 monthly_pdf_quota = 4;
+  string updated_at = 5;
 }
 
 message UpdateSubscriptionStatusRequest {
@@ -99,7 +102,7 @@ message GetPlatformMetricsResponse {
 }
 
 service TenantAdminService {
-  // Lists tenants with subscription, status, and quota metadata.
+  // Lists single-owner (PF/PJ) tenants with subscription, status, and quota metadata.
   rpc ListTenants(ListTenantsRequest) returns (ListTenantsResponse);
 
   // Changes a tenant's subscription plan.

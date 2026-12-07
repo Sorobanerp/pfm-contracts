@@ -1,10 +1,9 @@
 openapi: 3.1.0
 info:
-  title: PFM SaaS Admin & User Profile API (US-12, US-13)
-  version: 1.0.0
+  title: PFM SaaS Admin & Single-Owner Profile API (PF / PJ)
+  version: 2.0.0
   description: >
-    Contratos REST para o Painel SaaS Admin (US-12) e Central de Perfil,
-    Família & Controles do Usuário (US-13).
+    Contratos REST para o Painel SaaS Admin e Central de Perfil do Titular Único (PF ou PJ).
     Isolamento Zero-Trust e Row-Level Security (RLS) obrigatório por tenant_id.
 servers:
   - url: https://api.pfm.internal
@@ -15,7 +14,7 @@ servers:
 paths:
   /api/v1/admin/tenants:
     get:
-      summary: Listar tenants cadastrados
+      summary: Listar tenants cadastrados (PF / PJ)
       description: Requer role PLATFORM_ADMIN. Retorna lista paginada de tenants e quotas.
       security:
         - BearerAuth: []
@@ -33,12 +32,12 @@ paths:
           in: query
           schema:
             type: string
-            enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED]
+            enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED, CRYPTO_SHREDDED]
         - name: plan
           in: query
           schema:
             type: string
-            enum: [FREE, INDIVIDUAL_PRO, FAMILY_PLUS]
+            enum: [FREE, INDIVIDUAL_PRO, BUSINESS_PJ]
       responses:
         '200':
           description: Lista de tenants
@@ -73,7 +72,7 @@ paths:
               properties:
                 new_plan:
                   type: string
-                  enum: [FREE, INDIVIDUAL_PRO, FAMILY_PLUS]
+                  enum: [FREE, INDIVIDUAL_PRO, BUSINESS_PJ]
       responses:
         '200':
           description: Plano alterado com sucesso
@@ -104,7 +103,7 @@ paths:
               properties:
                 new_status:
                   type: string
-                  enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED]
+                  enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED, CRYPTO_SHREDDED]
                 reason:
                   type: string
       responses:
@@ -126,18 +125,18 @@ paths:
 
   /api/v1/profile:
     get:
-      summary: Obter perfil do usuário autenticado
+      summary: Obter perfil do titular único autenticado (PF / PJ)
       security:
         - BearerAuth: []
       responses:
         '200':
-          description: Perfil do usuário
+          description: Perfil do titular único
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserProfile'
     put:
-      summary: Atualizar perfil do usuário
+      summary: Atualizar perfil do titular único
       security:
         - BearerAuth: []
       requestBody:
@@ -147,8 +146,11 @@ paths:
             schema:
               type: object
               properties:
-                full_name:
+                display_name:
                   type: string
+                holder_type:
+                  type: string
+                  enum: [PF, PJ]
       responses:
         '200':
           description: Perfil atualizado com sucesso
@@ -156,63 +158,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserProfile'
-
-  /api/v1/profile/members:
-    get:
-      summary: Listar membros da conta familiar
-      security:
-        - BearerAuth: []
-      responses:
-        '200':
-          description: Lista de membros
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/FamilyMember'
-    post:
-      summary: Convidar novo membro familiar
-      security:
-        - BearerAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [email, full_name, role]
-              properties:
-                email:
-                  type: string
-                  format: email
-                full_name:
-                  type: string
-                role:
-                  type: string
-                  enum: [OWNER, MEMBER, VIEWER]
-                spending_allowance:
-                  type: string
-                  example: "2000.0000"
-      responses:
-        '201':
-          description: Convite enviado com sucesso
-
-  /api/v1/profile/members/{member_id}:
-    delete:
-      summary: Remover membro da conta familiar
-      security:
-        - BearerAuth: []
-      parameters:
-        - name: member_id
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        '204':
-          description: Membro removido com sucesso
 
   /api/v1/profile/budgets:
     get:
@@ -326,22 +271,31 @@ components:
       description: Acesso negado por falta de permissão ou violação de RLS
 
   schemas:
+    AccountHolderType:
+      type: string
+      enum: [PF, PJ]
+
     TenantSummary:
       type: object
       properties:
         tenant_id:
           type: string
           format: uuid
-        name:
+        owner_user_id:
+          type: string
+          format: uuid
+        holder_type:
+          $ref: '#/components/schemas/AccountHolderType'
+        document_hash:
+          type: string
+        display_name:
           type: string
         plan:
           type: string
-          enum: [FREE, INDIVIDUAL_PRO, FAMILY_PLUS]
+          enum: [FREE, INDIVIDUAL_PRO, BUSINESS_PJ]
         status:
           type: string
-          enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED]
-        max_members:
-          type: integer
+          enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED, CRYPTO_SHREDDED]
         max_cards:
           type: integer
         monthly_pdf_quota:
@@ -396,56 +350,31 @@ components:
     UserProfile:
       type: object
       properties:
-        user_id:
-          type: string
-          format: uuid
         tenant_id:
           type: string
           format: uuid
-        full_name:
+        owner_user_id:
+          type: string
+          format: uuid
+        holder_type:
+          $ref: '#/components/schemas/AccountHolderType'
+        document_hash:
+          type: string
+        display_name:
           type: string
         email:
           type: string
           format: email
-        role:
+        plan:
           type: string
-          enum: [OWNER, MEMBER, VIEWER]
-        spending_allowance:
+          enum: [FREE, INDIVIDUAL_PRO, BUSINESS_PJ]
+        status:
           type: string
-          example: "2500.0000"
+          enum: [TRIAL, ACTIVE, PAST_DUE, SUSPENDED, CRYPTO_SHREDDED]
         created_at:
           type: string
           format: date-time
         updated_at:
-          type: string
-          format: date-time
-
-    FamilyMember:
-      type: object
-      properties:
-        member_id:
-          type: string
-          format: uuid
-        tenant_id:
-          type: string
-          format: uuid
-        email:
-          type: string
-          format: email
-        full_name:
-          type: string
-        role:
-          type: string
-          enum: [OWNER, MEMBER, VIEWER]
-        spending_allowance:
-          type: string
-        status:
-          type: string
-          enum: [INVITED, ACTIVE, REMOVED]
-        invited_at:
-          type: string
-          format: date-time
-        joined_at:
           type: string
           format: date-time
 

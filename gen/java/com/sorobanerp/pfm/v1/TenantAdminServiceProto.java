@@ -81,87 +81,92 @@ public final class TenantAdminServiceProto extends com.google.protobuf.Generated
   static {
     java.lang.String[] descriptorData = {
       "\n!pfm/v1/tenant_admin_service.proto\022\006pfm" +
-      ".v1\"\360\002\n\rTenantSummary\022\033\n\ttenant_id\030\001 \001(\t" +
-      "R\010tenantId\022\022\n\004name\030\002 \001(\tR\004name\022,\n\004plan\030\003" +
-      " \001(\0162\030.pfm.v1.SubscriptionPlanR\004plan\0222\n\006" +
-      "status\030\004 \001(\0162\032.pfm.v1.SubscriptionStatus" +
-      "R\006status\022\037\n\013max_members\030\005 \001(\005R\nmaxMember" +
-      "s\022\033\n\tmax_cards\030\006 \001(\005R\010maxCards\022*\n\021monthl" +
-      "y_pdf_quota\030\007 \001(\005R\017monthlyPdfQuota\022$\n\016us" +
-      "ed_pdf_quota\030\010 \001(\005R\014usedPdfQuota\022\035\n\ncrea" +
-      "ted_at\030\t \001(\tR\tcreatedAt\022\035\n\nupdated_at\030\n " +
-      "\001(\tR\tupdatedAt\"\314\001\n\022ListTenantsRequest\022\033\n" +
-      "\tpage_size\030\001 \001(\005R\010pageSize\022\035\n\npage_token" +
-      "\030\002 \001(\tR\tpageToken\022?\n\rstatus_filter\030\003 \001(\016" +
-      "2\032.pfm.v1.SubscriptionStatusR\014statusFilt" +
-      "er\0229\n\013plan_filter\030\004 \001(\0162\030.pfm.v1.Subscri" +
-      "ptionPlanR\nplanFilter\"\217\001\n\023ListTenantsRes" +
-      "ponse\022/\n\007tenants\030\001 \003(\0132\025.pfm.v1.TenantSu" +
-      "mmaryR\007tenants\022&\n\017next_page_token\030\002 \001(\tR" +
-      "\rnextPageToken\022\037\n\013total_count\030\003 \001(\005R\ntot" +
-      "alCount\"k\n\027ChangeTenantPlanRequest\022\033\n\tte" +
-      "nant_id\030\001 \001(\tR\010tenantId\0223\n\010new_plan\030\002 \001(" +
-      "\0162\030.pfm.v1.SubscriptionPlanR\007newPlan\"\356\001\n" +
-      "\030ChangeTenantPlanResponse\022\033\n\ttenant_id\030\001" +
-      " \001(\tR\010tenantId\022,\n\004plan\030\002 \001(\0162\030.pfm.v1.Su" +
-      "bscriptionPlanR\004plan\022\037\n\013max_members\030\003 \001(" +
-      "\005R\nmaxMembers\022\033\n\tmax_cards\030\004 \001(\005R\010maxCar" +
-      "ds\022*\n\021monthly_pdf_quota\030\005 \001(\005R\017monthlyPd" +
-      "fQuota\022\035\n\nupdated_at\030\006 \001(\tR\tupdatedAt\"\221\001" +
-      "\n\037UpdateSubscriptionStatusRequest\022\033\n\tten" +
-      "ant_id\030\001 \001(\tR\010tenantId\0229\n\nnew_status\030\002 \001" +
-      "(\0162\032.pfm.v1.SubscriptionStatusR\tnewStatu" +
-      "s\022\026\n\006reason\030\003 \001(\tR\006reason\"\222\001\n UpdateSubs" +
-      "criptionStatusResponse\022\033\n\ttenant_id\030\001 \001(" +
-      "\tR\010tenantId\0222\n\006status\030\002 \001(\0162\032.pfm.v1.Sub" +
-      "scriptionStatusR\006status\022\035\n\nupdated_at\030\003 " +
-      "\001(\tR\tupdatedAt\"3\n\031GetPlatformMetricsRequ" +
-      "est\022\026\n\006period\030\001 \001(\tR\006period\"\305\003\n\032GetPlatf" +
-      "ormMetricsResponse\022#\n\rtotal_tenants\030\001 \001(" +
-      "\005R\014totalTenants\022%\n\016active_tenants\030\002 \001(\005R" +
-      "\ractiveTenants\022#\n\rtrial_tenants\030\003 \001(\005R\014t" +
-      "rialTenants\022(\n\020past_due_tenants\030\004 \001(\005R\016p" +
-      "astDueTenants\022+\n\021suspended_tenants\030\005 \001(\005" +
-      "R\020suspendedTenants\022@\n\034total_transactions" +
-      "_processed\030\006 \001(\003R\032totalTransactionsProce" +
-      "ssed\0227\n\030total_ai_tokens_consumed\030\007 \001(\003R\025" +
-      "totalAiTokensConsumed\022A\n\035total_pdf_state" +
-      "ments_imported\030\010 \001(\003R\032totalPdfStatements" +
-      "Imported\022!\n\014generated_at\030\t \001(\tR\013generate" +
-      "dAt*\232\001\n\020SubscriptionPlan\022!\n\035SUBSCRIPTION" +
-      "_PLAN_UNSPECIFIED\020\000\022\032\n\026SUBSCRIPTION_PLAN" +
-      "_FREE\020\001\022$\n SUBSCRIPTION_PLAN_INDIVIDUAL_" +
-      "PRO\020\002\022!\n\035SUBSCRIPTION_PLAN_FAMILY_PLUS\020\003" +
-      "*\275\001\n\022SubscriptionStatus\022#\n\037SUBSCRIPTION_" +
-      "STATUS_UNSPECIFIED\020\000\022\035\n\031SUBSCRIPTION_STA" +
-      "TUS_TRIAL\020\001\022\036\n\032SUBSCRIPTION_STATUS_ACTIV" +
-      "E\020\002\022 \n\034SUBSCRIPTION_STATUS_PAST_DUE\020\003\022!\n" +
-      "\035SUBSCRIPTION_STATUS_SUSPENDED\020\0042\377\002\n\022Ten" +
-      "antAdminService\022F\n\013ListTenants\022\032.pfm.v1." +
-      "ListTenantsRequest\032\033.pfm.v1.ListTenantsR" +
-      "esponse\022U\n\020ChangeTenantPlan\022\037.pfm.v1.Cha" +
-      "ngeTenantPlanRequest\032 .pfm.v1.ChangeTena" +
-      "ntPlanResponse\022m\n\030UpdateSubscriptionStat" +
-      "us\022\'.pfm.v1.UpdateSubscriptionStatusRequ" +
-      "est\032(.pfm.v1.UpdateSubscriptionStatusRes" +
-      "ponse\022[\n\022GetPlatformMetrics\022!.pfm.v1.Get" +
-      "PlatformMetricsRequest\032\".pfm.v1.GetPlatf" +
-      "ormMetricsResponseB\242\001\n\025com.sorobanerp.pf" +
-      "m.v1B\027TenantAdminServiceProtoP\001Z7github." +
-      "com/sorobanerp/pfm-contracts/gen/go/pfm/" +
-      "v1;pfmv1\242\002\003PXX\252\002\006Pfm.V1\312\002\006Pfm\\V1\342\002\022Pfm\\V" +
-      "1\\GPBMetadata\352\002\007Pfm::V1b\006proto3"
+      ".v1\032!pfm/v1/user_profile_service.proto\"\343" +
+      "\003\n\rTenantSummary\022\033\n\ttenant_id\030\001 \001(\tR\010ten" +
+      "antId\022\"\n\rowner_user_id\030\002 \001(\tR\013ownerUserI" +
+      "d\022:\n\013holder_type\030\003 \001(\0162\031.pfm.v1.AccountH" +
+      "olderTypeR\nholderType\022#\n\rdocument_hash\030\004" +
+      " \001(\tR\014documentHash\022!\n\014display_name\030\005 \001(\t" +
+      "R\013displayName\022,\n\004plan\030\006 \001(\0162\030.pfm.v1.Sub" +
+      "scriptionPlanR\004plan\0222\n\006status\030\007 \001(\0162\032.pf" +
+      "m.v1.SubscriptionStatusR\006status\022\033\n\tmax_c" +
+      "ards\030\010 \001(\005R\010maxCards\022*\n\021monthly_pdf_quot" +
+      "a\030\t \001(\005R\017monthlyPdfQuota\022$\n\016used_pdf_quo" +
+      "ta\030\n \001(\005R\014usedPdfQuota\022\035\n\ncreated_at\030\013 \001" +
+      "(\tR\tcreatedAt\022\035\n\nupdated_at\030\014 \001(\tR\tupdat" +
+      "edAt\"\314\001\n\022ListTenantsRequest\022\033\n\tpage_size" +
+      "\030\001 \001(\005R\010pageSize\022\035\n\npage_token\030\002 \001(\tR\tpa" +
+      "geToken\022?\n\rstatus_filter\030\003 \001(\0162\032.pfm.v1." +
+      "SubscriptionStatusR\014statusFilter\0229\n\013plan" +
+      "_filter\030\004 \001(\0162\030.pfm.v1.SubscriptionPlanR" +
+      "\nplanFilter\"\217\001\n\023ListTenantsResponse\022/\n\007t" +
+      "enants\030\001 \003(\0132\025.pfm.v1.TenantSummaryR\007ten" +
+      "ants\022&\n\017next_page_token\030\002 \001(\tR\rnextPageT" +
+      "oken\022\037\n\013total_count\030\003 \001(\005R\ntotalCount\"k\n" +
+      "\027ChangeTenantPlanRequest\022\033\n\ttenant_id\030\001 " +
+      "\001(\tR\010tenantId\0223\n\010new_plan\030\002 \001(\0162\030.pfm.v1" +
+      ".SubscriptionPlanR\007newPlan\"\315\001\n\030ChangeTen" +
+      "antPlanResponse\022\033\n\ttenant_id\030\001 \001(\tR\010tena" +
+      "ntId\022,\n\004plan\030\002 \001(\0162\030.pfm.v1.Subscription" +
+      "PlanR\004plan\022\033\n\tmax_cards\030\003 \001(\005R\010maxCards\022" +
+      "*\n\021monthly_pdf_quota\030\004 \001(\005R\017monthlyPdfQu" +
+      "ota\022\035\n\nupdated_at\030\005 \001(\tR\tupdatedAt\"\221\001\n\037U" +
+      "pdateSubscriptionStatusRequest\022\033\n\ttenant" +
+      "_id\030\001 \001(\tR\010tenantId\0229\n\nnew_status\030\002 \001(\0162" +
+      "\032.pfm.v1.SubscriptionStatusR\tnewStatus\022\026" +
+      "\n\006reason\030\003 \001(\tR\006reason\"\222\001\n UpdateSubscri" +
+      "ptionStatusResponse\022\033\n\ttenant_id\030\001 \001(\tR\010" +
+      "tenantId\0222\n\006status\030\002 \001(\0162\032.pfm.v1.Subscr" +
+      "iptionStatusR\006status\022\035\n\nupdated_at\030\003 \001(\t" +
+      "R\tupdatedAt\"3\n\031GetPlatformMetricsRequest" +
+      "\022\026\n\006period\030\001 \001(\tR\006period\"\305\003\n\032GetPlatform" +
+      "MetricsResponse\022#\n\rtotal_tenants\030\001 \001(\005R\014" +
+      "totalTenants\022%\n\016active_tenants\030\002 \001(\005R\rac" +
+      "tiveTenants\022#\n\rtrial_tenants\030\003 \001(\005R\014tria" +
+      "lTenants\022(\n\020past_due_tenants\030\004 \001(\005R\016past" +
+      "DueTenants\022+\n\021suspended_tenants\030\005 \001(\005R\020s" +
+      "uspendedTenants\022@\n\034total_transactions_pr" +
+      "ocessed\030\006 \001(\003R\032totalTransactionsProcesse" +
+      "d\0227\n\030total_ai_tokens_consumed\030\007 \001(\003R\025tot" +
+      "alAiTokensConsumed\022A\n\035total_pdf_statemen" +
+      "ts_imported\030\010 \001(\003R\032totalPdfStatementsImp" +
+      "orted\022!\n\014generated_at\030\t \001(\tR\013generatedAt" +
+      "*\232\001\n\020SubscriptionPlan\022!\n\035SUBSCRIPTION_PL" +
+      "AN_UNSPECIFIED\020\000\022\032\n\026SUBSCRIPTION_PLAN_FR" +
+      "EE\020\001\022$\n SUBSCRIPTION_PLAN_INDIVIDUAL_PRO" +
+      "\020\002\022!\n\035SUBSCRIPTION_PLAN_BUSINESS_PJ\020\003*\346\001" +
+      "\n\022SubscriptionStatus\022#\n\037SUBSCRIPTION_STA" +
+      "TUS_UNSPECIFIED\020\000\022\035\n\031SUBSCRIPTION_STATUS" +
+      "_TRIAL\020\001\022\036\n\032SUBSCRIPTION_STATUS_ACTIVE\020\002" +
+      "\022 \n\034SUBSCRIPTION_STATUS_PAST_DUE\020\003\022!\n\035SU" +
+      "BSCRIPTION_STATUS_SUSPENDED\020\004\022\'\n#SUBSCRI" +
+      "PTION_STATUS_CRYPTO_SHREDDED\020\0052\377\002\n\022Tenan" +
+      "tAdminService\022F\n\013ListTenants\022\032.pfm.v1.Li" +
+      "stTenantsRequest\032\033.pfm.v1.ListTenantsRes" +
+      "ponse\022U\n\020ChangeTenantPlan\022\037.pfm.v1.Chang" +
+      "eTenantPlanRequest\032 .pfm.v1.ChangeTenant" +
+      "PlanResponse\022m\n\030UpdateSubscriptionStatus" +
+      "\022\'.pfm.v1.UpdateSubscriptionStatusReques" +
+      "t\032(.pfm.v1.UpdateSubscriptionStatusRespo" +
+      "nse\022[\n\022GetPlatformMetrics\022!.pfm.v1.GetPl" +
+      "atformMetricsRequest\032\".pfm.v1.GetPlatfor" +
+      "mMetricsResponseB\242\001\n\025com.sorobanerp.pfm." +
+      "v1B\027TenantAdminServiceProtoP\001Z7github.co" +
+      "m/sorobanerp/pfm-contracts/gen/go/pfm/v1" +
+      ";pfmv1\242\002\003PXX\252\002\006Pfm.V1\312\002\006Pfm\\V1\342\002\022Pfm\\V1\\" +
+      "GPBMetadata\352\002\007Pfm::V1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
         new com.google.protobuf.Descriptors.FileDescriptor[] {
+          com.sorobanerp.pfm.v1.UserProfileServiceProto.getDescriptor(),
         });
     internal_static_pfm_v1_TenantSummary_descriptor =
       getDescriptor().getMessageType(0);
     internal_static_pfm_v1_TenantSummary_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_TenantSummary_descriptor,
-        new java.lang.String[] { "TenantId", "Name", "Plan", "Status", "MaxMembers", "MaxCards", "MonthlyPdfQuota", "UsedPdfQuota", "CreatedAt", "UpdatedAt", });
+        new java.lang.String[] { "TenantId", "OwnerUserId", "HolderType", "DocumentHash", "DisplayName", "Plan", "Status", "MaxCards", "MonthlyPdfQuota", "UsedPdfQuota", "CreatedAt", "UpdatedAt", });
     internal_static_pfm_v1_ListTenantsRequest_descriptor =
       getDescriptor().getMessageType(1);
     internal_static_pfm_v1_ListTenantsRequest_fieldAccessorTable = new
@@ -185,7 +190,7 @@ public final class TenantAdminServiceProto extends com.google.protobuf.Generated
     internal_static_pfm_v1_ChangeTenantPlanResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_ChangeTenantPlanResponse_descriptor,
-        new java.lang.String[] { "TenantId", "Plan", "MaxMembers", "MaxCards", "MonthlyPdfQuota", "UpdatedAt", });
+        new java.lang.String[] { "TenantId", "Plan", "MaxCards", "MonthlyPdfQuota", "UpdatedAt", });
     internal_static_pfm_v1_UpdateSubscriptionStatusRequest_descriptor =
       getDescriptor().getMessageType(5);
     internal_static_pfm_v1_UpdateSubscriptionStatusRequest_fieldAccessorTable = new
@@ -211,6 +216,7 @@ public final class TenantAdminServiceProto extends com.google.protobuf.Generated
         internal_static_pfm_v1_GetPlatformMetricsResponse_descriptor,
         new java.lang.String[] { "TotalTenants", "ActiveTenants", "TrialTenants", "PastDueTenants", "SuspendedTenants", "TotalTransactionsProcessed", "TotalAiTokensConsumed", "TotalPdfStatementsImported", "GeneratedAt", });
     descriptor.resolveAllFeaturesImmutable();
+    com.sorobanerp.pfm.v1.UserProfileServiceProto.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

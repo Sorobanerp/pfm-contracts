@@ -201,7 +201,7 @@ public final class TenantAdminServiceGrpc {
 
     /**
      * <pre>
-     * Lists tenants with subscription, status, and quota metadata.
+     * Lists single-owner (PF/PJ) tenants with subscription, status, and quota metadata.
      * </pre>
      */
     default void listTenants(com.sorobanerp.pfm.v1.ListTenantsRequest request,
@@ -269,7 +269,7 @@ public final class TenantAdminServiceGrpc {
 
     /**
      * <pre>
-     * Lists tenants with subscription, status, and quota metadata.
+     * Lists single-owner (PF/PJ) tenants with subscription, status, and quota metadata.
      * </pre>
      */
     public void listTenants(com.sorobanerp.pfm.v1.ListTenantsRequest request,
@@ -330,7 +330,7 @@ public final class TenantAdminServiceGrpc {
 
     /**
      * <pre>
-     * Lists tenants with subscription, status, and quota metadata.
+     * Lists single-owner (PF/PJ) tenants with subscription, status, and quota metadata.
      * </pre>
      */
     public com.sorobanerp.pfm.v1.ListTenantsResponse listTenants(com.sorobanerp.pfm.v1.ListTenantsRequest request) throws io.grpc.StatusException {
@@ -387,7 +387,7 @@ public final class TenantAdminServiceGrpc {
 
     /**
      * <pre>
-     * Lists tenants with subscription, status, and quota metadata.
+     * Lists single-owner (PF/PJ) tenants with subscription, status, and quota metadata.
      * </pre>
      */
     public com.sorobanerp.pfm.v1.ListTenantsResponse listTenants(com.sorobanerp.pfm.v1.ListTenantsRequest request) {
@@ -444,7 +444,7 @@ public final class TenantAdminServiceGrpc {
 
     /**
      * <pre>
-     * Lists tenants with subscription, status, and quota metadata.
+     * Lists single-owner (PF/PJ) tenants with subscription, status, and quota metadata.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.sorobanerp.pfm.v1.ListTenantsResponse> listTenants(
