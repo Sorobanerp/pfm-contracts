@@ -6,8 +6,13 @@ Todas as alterações notáveis neste repositório são documentadas neste arqui
 
 ## [Unreleased]
 
-### Added
-- Padronização de governança DevEx (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`) e workflow de validação de **Conventional Commits** em Pull Requests para `develop` e `main`.
+---
+
+## [2.0.0] - 2026-12-06
+
+### Breaking Changes
+- **Domínio Single-Owner (PF / PJ):** Removidos completamente contratos, RPCs, schemas OpenAPI e enums de família, membros e convites (`FamilyRole`, `FamilyMember`, `InviteFamilyMember`, `ListFamilyMembers`, `RemoveFamilyMember`, `spending_allowance`, `invitation_token`, `max_members`).
+- Consolidado `UserProfile` e `TenantSummary` com `AccountHolderType` (`PF` | `PJ`), `owner_user_id`, `document_hash`, `display_name`, `plan` (`FREE`, `INDIVIDUAL_PRO`, `BUSINESS_PJ`) e `status` (incluindo `CRYPTO_SHREDDED`).
 
 ---
 

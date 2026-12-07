@@ -24,9 +24,9 @@ public enum SubscriptionPlan
    */
   SUBSCRIPTION_PLAN_INDIVIDUAL_PRO(2),
   /**
-   * <code>SUBSCRIPTION_PLAN_FAMILY_PLUS = 3;</code>
+   * <code>SUBSCRIPTION_PLAN_BUSINESS_PJ = 3;</code>
    */
-  SUBSCRIPTION_PLAN_FAMILY_PLUS(3),
+  SUBSCRIPTION_PLAN_BUSINESS_PJ(3),
   UNRECOGNIZED(-1),
   ;
 
@@ -52,9 +52,9 @@ public enum SubscriptionPlan
    */
   public static final int SUBSCRIPTION_PLAN_INDIVIDUAL_PRO_VALUE = 2;
   /**
-   * <code>SUBSCRIPTION_PLAN_FAMILY_PLUS = 3;</code>
+   * <code>SUBSCRIPTION_PLAN_BUSINESS_PJ = 3;</code>
    */
-  public static final int SUBSCRIPTION_PLAN_FAMILY_PLUS_VALUE = 3;
+  public static final int SUBSCRIPTION_PLAN_BUSINESS_PJ_VALUE = 3;
 
 
   public final int getNumber() {
@@ -84,7 +84,7 @@ public enum SubscriptionPlan
       case 0: return SUBSCRIPTION_PLAN_UNSPECIFIED;
       case 1: return SUBSCRIPTION_PLAN_FREE;
       case 2: return SUBSCRIPTION_PLAN_INDIVIDUAL_PRO;
-      case 3: return SUBSCRIPTION_PLAN_FAMILY_PLUS;
+      case 3: return SUBSCRIPTION_PLAN_BUSINESS_PJ;
       default: return null;
     }
   }

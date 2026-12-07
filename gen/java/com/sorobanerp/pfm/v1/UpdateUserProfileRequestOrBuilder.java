@@ -23,26 +23,37 @@ public interface UpdateUserProfileRequestOrBuilder extends
       getTenantIdBytes();
 
   /**
-   * <code>string user_id = 2 [json_name = "userId"];</code>
-   * @return The userId.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The ownerUserId.
    */
-  java.lang.String getUserId();
+  java.lang.String getOwnerUserId();
   /**
-   * <code>string user_id = 2 [json_name = "userId"];</code>
-   * @return The bytes for userId.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The bytes for ownerUserId.
    */
   com.google.protobuf.ByteString
-      getUserIdBytes();
+      getOwnerUserIdBytes();
 
   /**
-   * <code>string full_name = 3 [json_name = "fullName"];</code>
-   * @return The fullName.
+   * <code>string display_name = 3 [json_name = "displayName"];</code>
+   * @return The displayName.
    */
-  java.lang.String getFullName();
+  java.lang.String getDisplayName();
   /**
-   * <code>string full_name = 3 [json_name = "fullName"];</code>
-   * @return The bytes for fullName.
+   * <code>string display_name = 3 [json_name = "displayName"];</code>
+   * @return The bytes for displayName.
    */
   com.google.protobuf.ByteString
-      getFullNameBytes();
+      getDisplayNameBytes();
+
+  /**
+   * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+   * @return The enum numeric value on the wire for holderType.
+   */
+  int getHolderTypeValue();
+  /**
+   * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+   * @return The holderType.
+   */
+  com.sorobanerp.pfm.v1.AccountHolderType getHolderType();
 }

@@ -8,32 +8,33 @@ option java_outer_classname = "UserProfileServiceProto";
 option java_package = "com.sorobanerp.pfm.v1";
 
 // ============================================================================
-// User Profile Service (US-13 — Central de Perfil, Família & Controles do Usuário)
-// Gestão de perfil, membros familiares (RBAC), tetos por categoria,
-// cofre de senhas de PDF via KMS, exportação LGPD e Crypto-Shredding.
+// User Profile Service (Single-Owner PF / PJ Account Model — v2.0.0)
+// Gestão do titular único (Pessoa Física ou Pessoa Jurídica), tetos por
+// categoria, cofre de senhas de PDF via KMS, exportação LGPD e Crypto-Shredding.
 // ============================================================================
 
-enum FamilyRole {
-  FAMILY_ROLE_UNSPECIFIED = 0;
-  FAMILY_ROLE_OWNER = 1;
-  FAMILY_ROLE_MEMBER = 2;
-  FAMILY_ROLE_VIEWER = 3;
+enum AccountHolderType {
+  ACCOUNT_HOLDER_TYPE_UNSPECIFIED = 0;
+  ACCOUNT_HOLDER_TYPE_PF = 1;
+  ACCOUNT_HOLDER_TYPE_PJ = 2;
 }
 
 message UserProfile {
-  string user_id = 1;
-  string tenant_id = 2;
-  string full_name = 3;
-  string email = 4;
-  FamilyRole role = 5;
-  string spending_allowance = 6;
-  string created_at = 7;
-  string updated_at = 8;
+  string tenant_id = 1;
+  string owner_user_id = 2;
+  AccountHolderType holder_type = 3;
+  string document_hash = 4;
+  string display_name = 5;
+  string email = 6;
+  string plan = 7;
+  string status = 8;
+  string created_at = 9;
+  string updated_at = 10;
 }
 
 message GetUserProfileRequest {
   string tenant_id = 1;
-  string user_id = 2;
+  string owner_user_id = 2;
 }
 
 message GetUserProfileResponse {
@@ -42,57 +43,13 @@ message GetUserProfileResponse {
 
 message UpdateUserProfileRequest {
   string tenant_id = 1;
-  string user_id = 2;
-  string full_name = 3;
+  string owner_user_id = 2;
+  string display_name = 3;
+  AccountHolderType holder_type = 4;
 }
 
 message UpdateUserProfileResponse {
   UserProfile profile = 1;
-}
-
-message FamilyMember {
-  string member_id = 1;
-  string tenant_id = 2;
-  string email = 3;
-  string full_name = 4;
-  FamilyRole role = 5;
-  string spending_allowance = 6;
-  string status = 7;
-  string invited_at = 8;
-  string joined_at = 9;
-}
-
-message ListFamilyMembersRequest {
-  string tenant_id = 1;
-}
-
-message ListFamilyMembersResponse {
-  repeated FamilyMember members = 1;
-}
-
-message InviteFamilyMemberRequest {
-  string tenant_id = 1;
-  string email = 2;
-  string full_name = 3;
-  FamilyRole role = 4;
-  string spending_allowance = 5;
-}
-
-message InviteFamilyMemberResponse {
-  FamilyMember member = 1;
-  string invitation_token = 2;
-  string expires_at = 3;
-}
-
-message RemoveFamilyMemberRequest {
-  string tenant_id = 1;
-  string member_id = 2;
-}
-
-message RemoveFamilyMemberResponse {
-  string tenant_id = 1;
-  string member_id = 2;
-  bool removed = 3;
 }
 
 message CategoryBudget {
@@ -137,7 +94,7 @@ message SetCardPdfPasswordResponse {
 
 message ExportUserDataRequest {
   string tenant_id = 1;
-  string user_id = 2;
+  string owner_user_id = 2;
   string format = 3;
 }
 
@@ -151,7 +108,7 @@ message ExportUserDataResponse {
 
 message RequestCryptoShreddingRequest {
   string tenant_id = 1;
-  string user_id = 2;
+  string owner_user_id = 2;
   string confirmation_phrase = 3;
   string mfa_token = 4;
 }
@@ -165,20 +122,11 @@ message RequestCryptoShreddingResponse {
 }
 
 service UserProfileService {
-  // Retrieves user profile within the tenant.
+  // Retrieves the single-owner (PF or PJ) profile within the tenant.
   rpc GetUserProfile(GetUserProfileRequest) returns (GetUserProfileResponse);
 
-  // Updates user profile information.
+  // Updates the single-owner profile information.
   rpc UpdateUserProfile(UpdateUserProfileRequest) returns (UpdateUserProfileResponse);
-
-  // Lists all members within a tenant's family account.
-  rpc ListFamilyMembers(ListFamilyMembersRequest) returns (ListFamilyMembersResponse);
-
-  // Invites a new family member with a specified role (OWNER, MEMBER, VIEWER).
-  rpc InviteFamilyMember(InviteFamilyMemberRequest) returns (InviteFamilyMemberResponse);
-
-  // Removes a member from the tenant's family account.
-  rpc RemoveFamilyMember(RemoveFamilyMemberRequest) returns (RemoveFamilyMemberResponse);
 
   // Retrieves category budget caps and alert thresholds.
   rpc GetCategoryBudgets(GetCategoryBudgetsRequest) returns (GetCategoryBudgetsResponse);

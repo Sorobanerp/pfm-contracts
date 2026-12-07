@@ -52,41 +52,6 @@ public final class UserProfileServiceProto extends com.google.protobuf.Generated
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_pfm_v1_UpdateUserProfileResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_pfm_v1_FamilyMember_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_pfm_v1_FamilyMember_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_pfm_v1_ListFamilyMembersRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_pfm_v1_ListFamilyMembersRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_pfm_v1_ListFamilyMembersResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_pfm_v1_ListFamilyMembersResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_pfm_v1_InviteFamilyMemberRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_pfm_v1_InviteFamilyMemberRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_pfm_v1_InviteFamilyMemberResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_pfm_v1_InviteFamilyMemberResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_pfm_v1_RemoveFamilyMemberRequest_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_pfm_v1_RemoveFamilyMemberRequest_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_pfm_v1_RemoveFamilyMemberResponse_descriptor;
-  static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_pfm_v1_RemoveFamilyMemberResponse_fieldAccessorTable;
-  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_pfm_v1_CategoryBudget_descriptor;
   static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -151,115 +116,88 @@ public final class UserProfileServiceProto extends com.google.protobuf.Generated
   static {
     java.lang.String[] descriptorData = {
       "\n!pfm/v1/user_profile_service.proto\022\006pfm" +
-      ".v1\"\213\002\n\013UserProfile\022\027\n\007user_id\030\001 \001(\tR\006us" +
-      "erId\022\033\n\ttenant_id\030\002 \001(\tR\010tenantId\022\033\n\tful" +
-      "l_name\030\003 \001(\tR\010fullName\022\024\n\005email\030\004 \001(\tR\005e" +
-      "mail\022&\n\004role\030\005 \001(\0162\022.pfm.v1.FamilyRoleR\004" +
-      "role\022-\n\022spending_allowance\030\006 \001(\tR\021spendi" +
-      "ngAllowance\022\035\n\ncreated_at\030\007 \001(\tR\tcreated" +
-      "At\022\035\n\nupdated_at\030\010 \001(\tR\tupdatedAt\"M\n\025Get" +
-      "UserProfileRequest\022\033\n\ttenant_id\030\001 \001(\tR\010t" +
-      "enantId\022\027\n\007user_id\030\002 \001(\tR\006userId\"G\n\026GetU" +
-      "serProfileResponse\022-\n\007profile\030\001 \001(\0132\023.pf" +
-      "m.v1.UserProfileR\007profile\"m\n\030UpdateUserP" +
-      "rofileRequest\022\033\n\ttenant_id\030\001 \001(\tR\010tenant" +
-      "Id\022\027\n\007user_id\030\002 \001(\tR\006userId\022\033\n\tfull_name" +
-      "\030\003 \001(\tR\010fullName\"J\n\031UpdateUserProfileRes" +
+      ".v1\"\322\002\n\013UserProfile\022\033\n\ttenant_id\030\001 \001(\tR\010" +
+      "tenantId\022\"\n\rowner_user_id\030\002 \001(\tR\013ownerUs" +
+      "erId\022:\n\013holder_type\030\003 \001(\0162\031.pfm.v1.Accou" +
+      "ntHolderTypeR\nholderType\022#\n\rdocument_has" +
+      "h\030\004 \001(\tR\014documentHash\022!\n\014display_name\030\005 " +
+      "\001(\tR\013displayName\022\024\n\005email\030\006 \001(\tR\005email\022\022" +
+      "\n\004plan\030\007 \001(\tR\004plan\022\026\n\006status\030\010 \001(\tR\006stat" +
+      "us\022\035\n\ncreated_at\030\t \001(\tR\tcreatedAt\022\035\n\nupd" +
+      "ated_at\030\n \001(\tR\tupdatedAt\"X\n\025GetUserProfi" +
+      "leRequest\022\033\n\ttenant_id\030\001 \001(\tR\010tenantId\022\"" +
+      "\n\rowner_user_id\030\002 \001(\tR\013ownerUserId\"G\n\026Ge" +
+      "tUserProfileResponse\022-\n\007profile\030\001 \001(\0132\023." +
+      "pfm.v1.UserProfileR\007profile\"\272\001\n\030UpdateUs" +
+      "erProfileRequest\022\033\n\ttenant_id\030\001 \001(\tR\010ten" +
+      "antId\022\"\n\rowner_user_id\030\002 \001(\tR\013ownerUserI" +
+      "d\022!\n\014display_name\030\003 \001(\tR\013displayName\022:\n\013" +
+      "holder_type\030\004 \001(\0162\031.pfm.v1.AccountHolder" +
+      "TypeR\nholderType\"J\n\031UpdateUserProfileRes" +
       "ponse\022-\n\007profile\030\001 \001(\0132\023.pfm.v1.UserProf" +
-      "ileR\007profile\"\246\002\n\014FamilyMember\022\033\n\tmember_" +
-      "id\030\001 \001(\tR\010memberId\022\033\n\ttenant_id\030\002 \001(\tR\010t" +
-      "enantId\022\024\n\005email\030\003 \001(\tR\005email\022\033\n\tfull_na" +
-      "me\030\004 \001(\tR\010fullName\022&\n\004role\030\005 \001(\0162\022.pfm.v" +
-      "1.FamilyRoleR\004role\022-\n\022spending_allowance" +
-      "\030\006 \001(\tR\021spendingAllowance\022\026\n\006status\030\007 \001(" +
-      "\tR\006status\022\035\n\ninvited_at\030\010 \001(\tR\tinvitedAt" +
-      "\022\033\n\tjoined_at\030\t \001(\tR\010joinedAt\"7\n\030ListFam" +
-      "ilyMembersRequest\022\033\n\ttenant_id\030\001 \001(\tR\010te" +
-      "nantId\"K\n\031ListFamilyMembersResponse\022.\n\007m" +
-      "embers\030\001 \003(\0132\024.pfm.v1.FamilyMemberR\007memb" +
-      "ers\"\302\001\n\031InviteFamilyMemberRequest\022\033\n\tten" +
-      "ant_id\030\001 \001(\tR\010tenantId\022\024\n\005email\030\002 \001(\tR\005e" +
-      "mail\022\033\n\tfull_name\030\003 \001(\tR\010fullName\022&\n\004rol" +
-      "e\030\004 \001(\0162\022.pfm.v1.FamilyRoleR\004role\022-\n\022spe" +
-      "nding_allowance\030\005 \001(\tR\021spendingAllowance" +
-      "\"\224\001\n\032InviteFamilyMemberResponse\022,\n\006membe" +
-      "r\030\001 \001(\0132\024.pfm.v1.FamilyMemberR\006member\022)\n" +
-      "\020invitation_token\030\002 \001(\tR\017invitationToken" +
-      "\022\035\n\nexpires_at\030\003 \001(\tR\texpiresAt\"U\n\031Remov" +
-      "eFamilyMemberRequest\022\033\n\ttenant_id\030\001 \001(\tR" +
-      "\010tenantId\022\033\n\tmember_id\030\002 \001(\tR\010memberId\"p" +
-      "\n\032RemoveFamilyMemberResponse\022\033\n\ttenant_i" +
-      "d\030\001 \001(\tR\010tenantId\022\033\n\tmember_id\030\002 \001(\tR\010me" +
-      "mberId\022\030\n\007removed\030\003 \001(\010R\007removed\"\265\001\n\016Cat" +
-      "egoryBudget\022\037\n\013category_id\030\001 \001(\tR\ncatego" +
-      "ryId\022#\n\rcategory_name\030\002 \001(\tR\014categoryNam" +
-      "e\022\037\n\013monthly_cap\030\003 \001(\tR\nmonthlyCap\022<\n\032al" +
-      "ert_threshold_percentage\030\004 \001(\005R\030alertThr" +
-      "esholdPercentage\"8\n\031GetCategoryBudgetsRe" +
-      "quest\022\033\n\ttenant_id\030\001 \001(\tR\010tenantId\"N\n\032Ge" +
-      "tCategoryBudgetsResponse\0220\n\007budgets\030\001 \003(" +
-      "\0132\026.pfm.v1.CategoryBudgetR\007budgets\"\334\001\n\030S" +
-      "etCategoryBudgetRequest\022\033\n\ttenant_id\030\001 \001" +
-      "(\tR\010tenantId\022\037\n\013category_id\030\002 \001(\tR\ncateg" +
-      "oryId\022#\n\rcategory_name\030\003 \001(\tR\014categoryNa" +
-      "me\022\037\n\013monthly_cap\030\004 \001(\tR\nmonthlyCap\022<\n\032a" +
-      "lert_threshold_percentage\030\005 \001(\005R\030alertTh" +
-      "resholdPercentage\"K\n\031SetCategoryBudgetRe" +
-      "sponse\022.\n\006budget\030\001 \001(\0132\026.pfm.v1.Category" +
-      "BudgetR\006budget\"m\n\031SetCardPdfPasswordRequ" +
-      "est\022\033\n\ttenant_id\030\001 \001(\tR\010tenantId\022\027\n\007card" +
-      "_id\030\002 \001(\tR\006cardId\022\032\n\010password\030\003 \001(\tR\010pas" +
-      "sword\"\201\001\n\032SetCardPdfPasswordResponse\022\033\n\t" +
-      "tenant_id\030\001 \001(\tR\010tenantId\022\027\n\007card_id\030\002 \001" +
-      "(\tR\006cardId\022\026\n\006stored\030\003 \001(\010R\006stored\022\025\n\006ke" +
-      "y_id\030\004 \001(\tR\005keyId\"e\n\025ExportUserDataReque" +
-      "st\022\033\n\ttenant_id\030\001 \001(\tR\010tenantId\022\027\n\007user_" +
-      "id\030\002 \001(\tR\006userId\022\026\n\006format\030\003 \001(\tR\006format" +
-      "\"\275\001\n\026ExportUserDataResponse\022\033\n\ttenant_id" +
-      "\030\001 \001(\tR\010tenantId\022\033\n\texport_id\030\002 \001(\tR\010exp" +
-      "ortId\022!\n\014download_url\030\003 \001(\tR\013downloadUrl" +
-      "\022\035\n\nexpires_at\030\004 \001(\tR\texpiresAt\022\'\n\017check" +
-      "sum_sha256\030\005 \001(\tR\016checksumSha256\"\243\001\n\035Req" +
-      "uestCryptoShreddingRequest\022\033\n\ttenant_id\030" +
-      "\001 \001(\tR\010tenantId\022\027\n\007user_id\030\002 \001(\tR\006userId" +
-      "\022/\n\023confirmation_phrase\030\003 \001(\tR\022confirmat" +
-      "ionPhrase\022\033\n\tmfa_token\030\004 \001(\tR\010mfaToken\"\277" +
-      "\001\n\036RequestCryptoShreddingResponse\022\033\n\tten" +
-      "ant_id\030\001 \001(\tR\010tenantId\022\035\n\nrequest_id\030\002 \001" +
-      "(\tR\trequestId\022\026\n\006status\030\003 \001(\tR\006status\022(\n" +
-      "\020destroyed_key_id\030\004 \001(\tR\016destroyedKeyId\022" +
-      "\037\n\013shredded_at\030\005 \001(\tR\nshreddedAt*p\n\nFami" +
-      "lyRole\022\033\n\027FAMILY_ROLE_UNSPECIFIED\020\000\022\025\n\021F" +
-      "AMILY_ROLE_OWNER\020\001\022\026\n\022FAMILY_ROLE_MEMBER" +
-      "\020\002\022\026\n\022FAMILY_ROLE_VIEWER\020\0032\241\007\n\022UserProfi" +
-      "leService\022O\n\016GetUserProfile\022\035.pfm.v1.Get" +
-      "UserProfileRequest\032\036.pfm.v1.GetUserProfi" +
-      "leResponse\022X\n\021UpdateUserProfile\022 .pfm.v1" +
-      ".UpdateUserProfileRequest\032!.pfm.v1.Updat" +
-      "eUserProfileResponse\022X\n\021ListFamilyMember" +
-      "s\022 .pfm.v1.ListFamilyMembersRequest\032!.pf" +
-      "m.v1.ListFamilyMembersResponse\022[\n\022Invite" +
-      "FamilyMember\022!.pfm.v1.InviteFamilyMember" +
-      "Request\032\".pfm.v1.InviteFamilyMemberRespo" +
-      "nse\022[\n\022RemoveFamilyMember\022!.pfm.v1.Remov" +
-      "eFamilyMemberRequest\032\".pfm.v1.RemoveFami" +
-      "lyMemberResponse\022[\n\022GetCategoryBudgets\022!" +
-      ".pfm.v1.GetCategoryBudgetsRequest\032\".pfm." +
-      "v1.GetCategoryBudgetsResponse\022X\n\021SetCate" +
-      "goryBudget\022 .pfm.v1.SetCategoryBudgetReq" +
-      "uest\032!.pfm.v1.SetCategoryBudgetResponse\022" +
-      "[\n\022SetCardPdfPassword\022!.pfm.v1.SetCardPd" +
-      "fPasswordRequest\032\".pfm.v1.SetCardPdfPass" +
-      "wordResponse\022O\n\016ExportUserData\022\035.pfm.v1." +
-      "ExportUserDataRequest\032\036.pfm.v1.ExportUse" +
-      "rDataResponse\022g\n\026RequestCryptoShredding\022" +
-      "%.pfm.v1.RequestCryptoShreddingRequest\032&" +
-      ".pfm.v1.RequestCryptoShreddingResponseB\242" +
-      "\001\n\025com.sorobanerp.pfm.v1B\027UserProfileSer" +
-      "viceProtoP\001Z7github.com/sorobanerp/pfm-c" +
-      "ontracts/gen/go/pfm/v1;pfmv1\242\002\003PXX\252\002\006Pfm" +
-      ".V1\312\002\006Pfm\\V1\342\002\022Pfm\\V1\\GPBMetadata\352\002\007Pfm:" +
-      ":V1b\006proto3"
+      "ileR\007profile\"\265\001\n\016CategoryBudget\022\037\n\013categ" +
+      "ory_id\030\001 \001(\tR\ncategoryId\022#\n\rcategory_nam" +
+      "e\030\002 \001(\tR\014categoryName\022\037\n\013monthly_cap\030\003 \001" +
+      "(\tR\nmonthlyCap\022<\n\032alert_threshold_percen" +
+      "tage\030\004 \001(\005R\030alertThresholdPercentage\"8\n\031" +
+      "GetCategoryBudgetsRequest\022\033\n\ttenant_id\030\001" +
+      " \001(\tR\010tenantId\"N\n\032GetCategoryBudgetsResp" +
+      "onse\0220\n\007budgets\030\001 \003(\0132\026.pfm.v1.CategoryB" +
+      "udgetR\007budgets\"\334\001\n\030SetCategoryBudgetRequ" +
+      "est\022\033\n\ttenant_id\030\001 \001(\tR\010tenantId\022\037\n\013cate" +
+      "gory_id\030\002 \001(\tR\ncategoryId\022#\n\rcategory_na" +
+      "me\030\003 \001(\tR\014categoryName\022\037\n\013monthly_cap\030\004 " +
+      "\001(\tR\nmonthlyCap\022<\n\032alert_threshold_perce" +
+      "ntage\030\005 \001(\005R\030alertThresholdPercentage\"K\n" +
+      "\031SetCategoryBudgetResponse\022.\n\006budget\030\001 \001" +
+      "(\0132\026.pfm.v1.CategoryBudgetR\006budget\"m\n\031Se" +
+      "tCardPdfPasswordRequest\022\033\n\ttenant_id\030\001 \001" +
+      "(\tR\010tenantId\022\027\n\007card_id\030\002 \001(\tR\006cardId\022\032\n" +
+      "\010password\030\003 \001(\tR\010password\"\201\001\n\032SetCardPdf" +
+      "PasswordResponse\022\033\n\ttenant_id\030\001 \001(\tR\010ten" +
+      "antId\022\027\n\007card_id\030\002 \001(\tR\006cardId\022\026\n\006stored" +
+      "\030\003 \001(\010R\006stored\022\025\n\006key_id\030\004 \001(\tR\005keyId\"p\n" +
+      "\025ExportUserDataRequest\022\033\n\ttenant_id\030\001 \001(" +
+      "\tR\010tenantId\022\"\n\rowner_user_id\030\002 \001(\tR\013owne" +
+      "rUserId\022\026\n\006format\030\003 \001(\tR\006format\"\275\001\n\026Expo" +
+      "rtUserDataResponse\022\033\n\ttenant_id\030\001 \001(\tR\010t" +
+      "enantId\022\033\n\texport_id\030\002 \001(\tR\010exportId\022!\n\014" +
+      "download_url\030\003 \001(\tR\013downloadUrl\022\035\n\nexpir" +
+      "es_at\030\004 \001(\tR\texpiresAt\022\'\n\017checksum_sha25" +
+      "6\030\005 \001(\tR\016checksumSha256\"\256\001\n\035RequestCrypt" +
+      "oShreddingRequest\022\033\n\ttenant_id\030\001 \001(\tR\010te" +
+      "nantId\022\"\n\rowner_user_id\030\002 \001(\tR\013ownerUser" +
+      "Id\022/\n\023confirmation_phrase\030\003 \001(\tR\022confirm" +
+      "ationPhrase\022\033\n\tmfa_token\030\004 \001(\tR\010mfaToken" +
+      "\"\277\001\n\036RequestCryptoShreddingResponse\022\033\n\tt" +
+      "enant_id\030\001 \001(\tR\010tenantId\022\035\n\nrequest_id\030\002" +
+      " \001(\tR\trequestId\022\026\n\006status\030\003 \001(\tR\006status\022" +
+      "(\n\020destroyed_key_id\030\004 \001(\tR\016destroyedKeyI" +
+      "d\022\037\n\013shredded_at\030\005 \001(\tR\nshreddedAt*p\n\021Ac" +
+      "countHolderType\022#\n\037ACCOUNT_HOLDER_TYPE_U" +
+      "NSPECIFIED\020\000\022\032\n\026ACCOUNT_HOLDER_TYPE_PF\020\001" +
+      "\022\032\n\026ACCOUNT_HOLDER_TYPE_PJ\020\0022\215\005\n\022UserPro" +
+      "fileService\022O\n\016GetUserProfile\022\035.pfm.v1.G" +
+      "etUserProfileRequest\032\036.pfm.v1.GetUserPro" +
+      "fileResponse\022X\n\021UpdateUserProfile\022 .pfm." +
+      "v1.UpdateUserProfileRequest\032!.pfm.v1.Upd" +
+      "ateUserProfileResponse\022[\n\022GetCategoryBud" +
+      "gets\022!.pfm.v1.GetCategoryBudgetsRequest\032" +
+      "\".pfm.v1.GetCategoryBudgetsResponse\022X\n\021S" +
+      "etCategoryBudget\022 .pfm.v1.SetCategoryBud" +
+      "getRequest\032!.pfm.v1.SetCategoryBudgetRes" +
+      "ponse\022[\n\022SetCardPdfPassword\022!.pfm.v1.Set" +
+      "CardPdfPasswordRequest\032\".pfm.v1.SetCardP" +
+      "dfPasswordResponse\022O\n\016ExportUserData\022\035.p" +
+      "fm.v1.ExportUserDataRequest\032\036.pfm.v1.Exp" +
+      "ortUserDataResponse\022g\n\026RequestCryptoShre" +
+      "dding\022%.pfm.v1.RequestCryptoShreddingReq" +
+      "uest\032&.pfm.v1.RequestCryptoShreddingResp" +
+      "onseB\242\001\n\025com.sorobanerp.pfm.v1B\027UserProf" +
+      "ileServiceProtoP\001Z7github.com/sorobanerp" +
+      "/pfm-contracts/gen/go/pfm/v1;pfmv1\242\002\003PXX" +
+      "\252\002\006Pfm.V1\312\002\006Pfm\\V1\342\002\022Pfm\\V1\\GPBMetadata\352" +
+      "\002\007Pfm::V1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -270,13 +208,13 @@ public final class UserProfileServiceProto extends com.google.protobuf.Generated
     internal_static_pfm_v1_UserProfile_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_UserProfile_descriptor,
-        new java.lang.String[] { "UserId", "TenantId", "FullName", "Email", "Role", "SpendingAllowance", "CreatedAt", "UpdatedAt", });
+        new java.lang.String[] { "TenantId", "OwnerUserId", "HolderType", "DocumentHash", "DisplayName", "Email", "Plan", "Status", "CreatedAt", "UpdatedAt", });
     internal_static_pfm_v1_GetUserProfileRequest_descriptor =
       getDescriptor().getMessageType(1);
     internal_static_pfm_v1_GetUserProfileRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_GetUserProfileRequest_descriptor,
-        new java.lang.String[] { "TenantId", "UserId", });
+        new java.lang.String[] { "TenantId", "OwnerUserId", });
     internal_static_pfm_v1_GetUserProfileResponse_descriptor =
       getDescriptor().getMessageType(2);
     internal_static_pfm_v1_GetUserProfileResponse_fieldAccessorTable = new
@@ -288,117 +226,75 @@ public final class UserProfileServiceProto extends com.google.protobuf.Generated
     internal_static_pfm_v1_UpdateUserProfileRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_UpdateUserProfileRequest_descriptor,
-        new java.lang.String[] { "TenantId", "UserId", "FullName", });
+        new java.lang.String[] { "TenantId", "OwnerUserId", "DisplayName", "HolderType", });
     internal_static_pfm_v1_UpdateUserProfileResponse_descriptor =
       getDescriptor().getMessageType(4);
     internal_static_pfm_v1_UpdateUserProfileResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_UpdateUserProfileResponse_descriptor,
         new java.lang.String[] { "Profile", });
-    internal_static_pfm_v1_FamilyMember_descriptor =
-      getDescriptor().getMessageType(5);
-    internal_static_pfm_v1_FamilyMember_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_pfm_v1_FamilyMember_descriptor,
-        new java.lang.String[] { "MemberId", "TenantId", "Email", "FullName", "Role", "SpendingAllowance", "Status", "InvitedAt", "JoinedAt", });
-    internal_static_pfm_v1_ListFamilyMembersRequest_descriptor =
-      getDescriptor().getMessageType(6);
-    internal_static_pfm_v1_ListFamilyMembersRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_pfm_v1_ListFamilyMembersRequest_descriptor,
-        new java.lang.String[] { "TenantId", });
-    internal_static_pfm_v1_ListFamilyMembersResponse_descriptor =
-      getDescriptor().getMessageType(7);
-    internal_static_pfm_v1_ListFamilyMembersResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_pfm_v1_ListFamilyMembersResponse_descriptor,
-        new java.lang.String[] { "Members", });
-    internal_static_pfm_v1_InviteFamilyMemberRequest_descriptor =
-      getDescriptor().getMessageType(8);
-    internal_static_pfm_v1_InviteFamilyMemberRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_pfm_v1_InviteFamilyMemberRequest_descriptor,
-        new java.lang.String[] { "TenantId", "Email", "FullName", "Role", "SpendingAllowance", });
-    internal_static_pfm_v1_InviteFamilyMemberResponse_descriptor =
-      getDescriptor().getMessageType(9);
-    internal_static_pfm_v1_InviteFamilyMemberResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_pfm_v1_InviteFamilyMemberResponse_descriptor,
-        new java.lang.String[] { "Member", "InvitationToken", "ExpiresAt", });
-    internal_static_pfm_v1_RemoveFamilyMemberRequest_descriptor =
-      getDescriptor().getMessageType(10);
-    internal_static_pfm_v1_RemoveFamilyMemberRequest_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_pfm_v1_RemoveFamilyMemberRequest_descriptor,
-        new java.lang.String[] { "TenantId", "MemberId", });
-    internal_static_pfm_v1_RemoveFamilyMemberResponse_descriptor =
-      getDescriptor().getMessageType(11);
-    internal_static_pfm_v1_RemoveFamilyMemberResponse_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_pfm_v1_RemoveFamilyMemberResponse_descriptor,
-        new java.lang.String[] { "TenantId", "MemberId", "Removed", });
     internal_static_pfm_v1_CategoryBudget_descriptor =
-      getDescriptor().getMessageType(12);
+      getDescriptor().getMessageType(5);
     internal_static_pfm_v1_CategoryBudget_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_CategoryBudget_descriptor,
         new java.lang.String[] { "CategoryId", "CategoryName", "MonthlyCap", "AlertThresholdPercentage", });
     internal_static_pfm_v1_GetCategoryBudgetsRequest_descriptor =
-      getDescriptor().getMessageType(13);
+      getDescriptor().getMessageType(6);
     internal_static_pfm_v1_GetCategoryBudgetsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_GetCategoryBudgetsRequest_descriptor,
         new java.lang.String[] { "TenantId", });
     internal_static_pfm_v1_GetCategoryBudgetsResponse_descriptor =
-      getDescriptor().getMessageType(14);
+      getDescriptor().getMessageType(7);
     internal_static_pfm_v1_GetCategoryBudgetsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_GetCategoryBudgetsResponse_descriptor,
         new java.lang.String[] { "Budgets", });
     internal_static_pfm_v1_SetCategoryBudgetRequest_descriptor =
-      getDescriptor().getMessageType(15);
+      getDescriptor().getMessageType(8);
     internal_static_pfm_v1_SetCategoryBudgetRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_SetCategoryBudgetRequest_descriptor,
         new java.lang.String[] { "TenantId", "CategoryId", "CategoryName", "MonthlyCap", "AlertThresholdPercentage", });
     internal_static_pfm_v1_SetCategoryBudgetResponse_descriptor =
-      getDescriptor().getMessageType(16);
+      getDescriptor().getMessageType(9);
     internal_static_pfm_v1_SetCategoryBudgetResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_SetCategoryBudgetResponse_descriptor,
         new java.lang.String[] { "Budget", });
     internal_static_pfm_v1_SetCardPdfPasswordRequest_descriptor =
-      getDescriptor().getMessageType(17);
+      getDescriptor().getMessageType(10);
     internal_static_pfm_v1_SetCardPdfPasswordRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_SetCardPdfPasswordRequest_descriptor,
         new java.lang.String[] { "TenantId", "CardId", "Password", });
     internal_static_pfm_v1_SetCardPdfPasswordResponse_descriptor =
-      getDescriptor().getMessageType(18);
+      getDescriptor().getMessageType(11);
     internal_static_pfm_v1_SetCardPdfPasswordResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_SetCardPdfPasswordResponse_descriptor,
         new java.lang.String[] { "TenantId", "CardId", "Stored", "KeyId", });
     internal_static_pfm_v1_ExportUserDataRequest_descriptor =
-      getDescriptor().getMessageType(19);
+      getDescriptor().getMessageType(12);
     internal_static_pfm_v1_ExportUserDataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_ExportUserDataRequest_descriptor,
-        new java.lang.String[] { "TenantId", "UserId", "Format", });
+        new java.lang.String[] { "TenantId", "OwnerUserId", "Format", });
     internal_static_pfm_v1_ExportUserDataResponse_descriptor =
-      getDescriptor().getMessageType(20);
+      getDescriptor().getMessageType(13);
     internal_static_pfm_v1_ExportUserDataResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_ExportUserDataResponse_descriptor,
         new java.lang.String[] { "TenantId", "ExportId", "DownloadUrl", "ExpiresAt", "ChecksumSha256", });
     internal_static_pfm_v1_RequestCryptoShreddingRequest_descriptor =
-      getDescriptor().getMessageType(21);
+      getDescriptor().getMessageType(14);
     internal_static_pfm_v1_RequestCryptoShreddingRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_RequestCryptoShreddingRequest_descriptor,
-        new java.lang.String[] { "TenantId", "UserId", "ConfirmationPhrase", "MfaToken", });
+        new java.lang.String[] { "TenantId", "OwnerUserId", "ConfirmationPhrase", "MfaToken", });
     internal_static_pfm_v1_RequestCryptoShreddingResponse_descriptor =
-      getDescriptor().getMessageType(22);
+      getDescriptor().getMessageType(15);
     internal_static_pfm_v1_RequestCryptoShreddingResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_pfm_v1_RequestCryptoShreddingResponse_descriptor,

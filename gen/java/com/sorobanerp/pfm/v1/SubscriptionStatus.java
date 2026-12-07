@@ -31,6 +31,10 @@ public enum SubscriptionStatus
    * <code>SUBSCRIPTION_STATUS_SUSPENDED = 4;</code>
    */
   SUBSCRIPTION_STATUS_SUSPENDED(4),
+  /**
+   * <code>SUBSCRIPTION_STATUS_CRYPTO_SHREDDED = 5;</code>
+   */
+  SUBSCRIPTION_STATUS_CRYPTO_SHREDDED(5),
   UNRECOGNIZED(-1),
   ;
 
@@ -63,6 +67,10 @@ public enum SubscriptionStatus
    * <code>SUBSCRIPTION_STATUS_SUSPENDED = 4;</code>
    */
   public static final int SUBSCRIPTION_STATUS_SUSPENDED_VALUE = 4;
+  /**
+   * <code>SUBSCRIPTION_STATUS_CRYPTO_SHREDDED = 5;</code>
+   */
+  public static final int SUBSCRIPTION_STATUS_CRYPTO_SHREDDED_VALUE = 5;
 
 
   public final int getNumber() {
@@ -94,6 +102,7 @@ public enum SubscriptionStatus
       case 2: return SUBSCRIPTION_STATUS_ACTIVE;
       case 3: return SUBSCRIPTION_STATUS_PAST_DUE;
       case 4: return SUBSCRIPTION_STATUS_SUSPENDED;
+      case 5: return SUBSCRIPTION_STATUS_CRYPTO_SHREDDED;
       default: return null;
     }
   }

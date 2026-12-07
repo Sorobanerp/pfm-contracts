@@ -6,27 +6,23 @@
 package com.sorobanerp.pfm.v1;
 
 /**
- * Protobuf enum {@code pfm.v1.FamilyRole}
+ * Protobuf enum {@code pfm.v1.AccountHolderType}
  */
 @com.google.protobuf.Generated
-public enum FamilyRole
+public enum AccountHolderType
     implements com.google.protobuf.ProtocolMessageEnum {
   /**
-   * <code>FAMILY_ROLE_UNSPECIFIED = 0;</code>
+   * <code>ACCOUNT_HOLDER_TYPE_UNSPECIFIED = 0;</code>
    */
-  FAMILY_ROLE_UNSPECIFIED(0),
+  ACCOUNT_HOLDER_TYPE_UNSPECIFIED(0),
   /**
-   * <code>FAMILY_ROLE_OWNER = 1;</code>
+   * <code>ACCOUNT_HOLDER_TYPE_PF = 1;</code>
    */
-  FAMILY_ROLE_OWNER(1),
+  ACCOUNT_HOLDER_TYPE_PF(1),
   /**
-   * <code>FAMILY_ROLE_MEMBER = 2;</code>
+   * <code>ACCOUNT_HOLDER_TYPE_PJ = 2;</code>
    */
-  FAMILY_ROLE_MEMBER(2),
-  /**
-   * <code>FAMILY_ROLE_VIEWER = 3;</code>
-   */
-  FAMILY_ROLE_VIEWER(3),
+  ACCOUNT_HOLDER_TYPE_PJ(2),
   UNRECOGNIZED(-1),
   ;
 
@@ -37,24 +33,20 @@ public enum FamilyRole
       /* minor= */ 36,
       /* patch= */ 2,
       /* suffix= */ "",
-      "FamilyRole");
+      "AccountHolderType");
   }
   /**
-   * <code>FAMILY_ROLE_UNSPECIFIED = 0;</code>
+   * <code>ACCOUNT_HOLDER_TYPE_UNSPECIFIED = 0;</code>
    */
-  public static final int FAMILY_ROLE_UNSPECIFIED_VALUE = 0;
+  public static final int ACCOUNT_HOLDER_TYPE_UNSPECIFIED_VALUE = 0;
   /**
-   * <code>FAMILY_ROLE_OWNER = 1;</code>
+   * <code>ACCOUNT_HOLDER_TYPE_PF = 1;</code>
    */
-  public static final int FAMILY_ROLE_OWNER_VALUE = 1;
+  public static final int ACCOUNT_HOLDER_TYPE_PF_VALUE = 1;
   /**
-   * <code>FAMILY_ROLE_MEMBER = 2;</code>
+   * <code>ACCOUNT_HOLDER_TYPE_PJ = 2;</code>
    */
-  public static final int FAMILY_ROLE_MEMBER_VALUE = 2;
-  /**
-   * <code>FAMILY_ROLE_VIEWER = 3;</code>
-   */
-  public static final int FAMILY_ROLE_VIEWER_VALUE = 3;
+  public static final int ACCOUNT_HOLDER_TYPE_PJ_VALUE = 2;
 
 
   public final int getNumber() {
@@ -71,7 +63,7 @@ public enum FamilyRole
    * @deprecated Use {@link #forNumber(int)} instead.
    */
   @java.lang.Deprecated
-  public static FamilyRole valueOf(int value) {
+  public static AccountHolderType valueOf(int value) {
     return forNumber(value);
   }
 
@@ -79,25 +71,24 @@ public enum FamilyRole
    * @param value The numeric wire value of the corresponding enum entry.
    * @return The enum associated with the given numeric wire value.
    */
-  public static FamilyRole forNumber(int value) {
+  public static AccountHolderType forNumber(int value) {
     switch (value) {
-      case 0: return FAMILY_ROLE_UNSPECIFIED;
-      case 1: return FAMILY_ROLE_OWNER;
-      case 2: return FAMILY_ROLE_MEMBER;
-      case 3: return FAMILY_ROLE_VIEWER;
+      case 0: return ACCOUNT_HOLDER_TYPE_UNSPECIFIED;
+      case 1: return ACCOUNT_HOLDER_TYPE_PF;
+      case 2: return ACCOUNT_HOLDER_TYPE_PJ;
       default: return null;
     }
   }
 
-  public static com.google.protobuf.Internal.EnumLiteMap<FamilyRole>
+  public static com.google.protobuf.Internal.EnumLiteMap<AccountHolderType>
       internalGetValueMap() {
     return internalValueMap;
   }
   private static final com.google.protobuf.Internal.EnumLiteMap<
-      FamilyRole> internalValueMap =
-        new com.google.protobuf.Internal.EnumLiteMap<FamilyRole>() {
-          public FamilyRole findValueByNumber(int number) {
-            return FamilyRole.forNumber(number);
+      AccountHolderType> internalValueMap =
+        new com.google.protobuf.Internal.EnumLiteMap<AccountHolderType>() {
+          public AccountHolderType findValueByNumber(int number) {
+            return AccountHolderType.forNumber(number);
           }
         };
 
@@ -118,9 +109,9 @@ public enum FamilyRole
     return com.sorobanerp.pfm.v1.UserProfileServiceProto.getDescriptor().getEnumType(0);
   }
 
-  private static final FamilyRole[] VALUES = values();
+  private static final AccountHolderType[] VALUES = values();
 
-  public static FamilyRole valueOf(
+  public static AccountHolderType valueOf(
       com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
     if (desc.getType() != getDescriptor()) {
       throw new java.lang.IllegalArgumentException(
@@ -134,10 +125,10 @@ public enum FamilyRole
 
   private final int value;
 
-  private FamilyRole(int value) {
+  private AccountHolderType(int value) {
     this.value = value;
   }
 
-  // @@protoc_insertion_point(enum_scope:pfm.v1.FamilyRole)
+  // @@protoc_insertion_point(enum_scope:pfm.v1.AccountHolderType)
 }
 
