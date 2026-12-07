@@ -74,99 +74,6 @@ public final class UserProfileServiceGrpc {
     return getUpdateUserProfileMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.ListFamilyMembersRequest,
-      com.sorobanerp.pfm.v1.ListFamilyMembersResponse> getListFamilyMembersMethod;
-
-  @io.grpc.stub.annotations.RpcMethod(
-      fullMethodName = SERVICE_NAME + '/' + "ListFamilyMembers",
-      requestType = com.sorobanerp.pfm.v1.ListFamilyMembersRequest.class,
-      responseType = com.sorobanerp.pfm.v1.ListFamilyMembersResponse.class,
-      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.ListFamilyMembersRequest,
-      com.sorobanerp.pfm.v1.ListFamilyMembersResponse> getListFamilyMembersMethod() {
-    io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.ListFamilyMembersRequest, com.sorobanerp.pfm.v1.ListFamilyMembersResponse> getListFamilyMembersMethod;
-    if ((getListFamilyMembersMethod = UserProfileServiceGrpc.getListFamilyMembersMethod) == null) {
-      synchronized (UserProfileServiceGrpc.class) {
-        if ((getListFamilyMembersMethod = UserProfileServiceGrpc.getListFamilyMembersMethod) == null) {
-          UserProfileServiceGrpc.getListFamilyMembersMethod = getListFamilyMembersMethod =
-              io.grpc.MethodDescriptor.<com.sorobanerp.pfm.v1.ListFamilyMembersRequest, com.sorobanerp.pfm.v1.ListFamilyMembersResponse>newBuilder()
-              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
-              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListFamilyMembers"))
-              .setSampledToLocalTracing(true)
-              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.sorobanerp.pfm.v1.ListFamilyMembersRequest.getDefaultInstance()))
-              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.sorobanerp.pfm.v1.ListFamilyMembersResponse.getDefaultInstance()))
-              .setSchemaDescriptor(new UserProfileServiceMethodDescriptorSupplier("ListFamilyMembers"))
-              .build();
-        }
-      }
-    }
-    return getListFamilyMembersMethod;
-  }
-
-  private static volatile io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.InviteFamilyMemberRequest,
-      com.sorobanerp.pfm.v1.InviteFamilyMemberResponse> getInviteFamilyMemberMethod;
-
-  @io.grpc.stub.annotations.RpcMethod(
-      fullMethodName = SERVICE_NAME + '/' + "InviteFamilyMember",
-      requestType = com.sorobanerp.pfm.v1.InviteFamilyMemberRequest.class,
-      responseType = com.sorobanerp.pfm.v1.InviteFamilyMemberResponse.class,
-      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.InviteFamilyMemberRequest,
-      com.sorobanerp.pfm.v1.InviteFamilyMemberResponse> getInviteFamilyMemberMethod() {
-    io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.InviteFamilyMemberRequest, com.sorobanerp.pfm.v1.InviteFamilyMemberResponse> getInviteFamilyMemberMethod;
-    if ((getInviteFamilyMemberMethod = UserProfileServiceGrpc.getInviteFamilyMemberMethod) == null) {
-      synchronized (UserProfileServiceGrpc.class) {
-        if ((getInviteFamilyMemberMethod = UserProfileServiceGrpc.getInviteFamilyMemberMethod) == null) {
-          UserProfileServiceGrpc.getInviteFamilyMemberMethod = getInviteFamilyMemberMethod =
-              io.grpc.MethodDescriptor.<com.sorobanerp.pfm.v1.InviteFamilyMemberRequest, com.sorobanerp.pfm.v1.InviteFamilyMemberResponse>newBuilder()
-              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
-              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "InviteFamilyMember"))
-              .setSampledToLocalTracing(true)
-              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.sorobanerp.pfm.v1.InviteFamilyMemberRequest.getDefaultInstance()))
-              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.sorobanerp.pfm.v1.InviteFamilyMemberResponse.getDefaultInstance()))
-              .setSchemaDescriptor(new UserProfileServiceMethodDescriptorSupplier("InviteFamilyMember"))
-              .build();
-        }
-      }
-    }
-    return getInviteFamilyMemberMethod;
-  }
-
-  private static volatile io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest,
-      com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse> getRemoveFamilyMemberMethod;
-
-  @io.grpc.stub.annotations.RpcMethod(
-      fullMethodName = SERVICE_NAME + '/' + "RemoveFamilyMember",
-      requestType = com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest.class,
-      responseType = com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse.class,
-      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest,
-      com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse> getRemoveFamilyMemberMethod() {
-    io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest, com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse> getRemoveFamilyMemberMethod;
-    if ((getRemoveFamilyMemberMethod = UserProfileServiceGrpc.getRemoveFamilyMemberMethod) == null) {
-      synchronized (UserProfileServiceGrpc.class) {
-        if ((getRemoveFamilyMemberMethod = UserProfileServiceGrpc.getRemoveFamilyMemberMethod) == null) {
-          UserProfileServiceGrpc.getRemoveFamilyMemberMethod = getRemoveFamilyMemberMethod =
-              io.grpc.MethodDescriptor.<com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest, com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse>newBuilder()
-              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
-              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "RemoveFamilyMember"))
-              .setSampledToLocalTracing(true)
-              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest.getDefaultInstance()))
-              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse.getDefaultInstance()))
-              .setSchemaDescriptor(new UserProfileServiceMethodDescriptorSupplier("RemoveFamilyMember"))
-              .build();
-        }
-      }
-    }
-    return getRemoveFamilyMemberMethod;
-  }
-
   private static volatile io.grpc.MethodDescriptor<com.sorobanerp.pfm.v1.GetCategoryBudgetsRequest,
       com.sorobanerp.pfm.v1.GetCategoryBudgetsResponse> getGetCategoryBudgetsMethod;
 
@@ -387,7 +294,7 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Retrieves user profile within the tenant.
+     * Retrieves the single-owner (PF or PJ) profile within the tenant.
      * </pre>
      */
     default void getUserProfile(com.sorobanerp.pfm.v1.GetUserProfileRequest request,
@@ -397,42 +304,12 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Updates user profile information.
+     * Updates the single-owner profile information.
      * </pre>
      */
     default void updateUserProfile(com.sorobanerp.pfm.v1.UpdateUserProfileRequest request,
         io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.UpdateUserProfileResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getUpdateUserProfileMethod(), responseObserver);
-    }
-
-    /**
-     * <pre>
-     * Lists all members within a tenant's family account.
-     * </pre>
-     */
-    default void listFamilyMembers(com.sorobanerp.pfm.v1.ListFamilyMembersRequest request,
-        io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.ListFamilyMembersResponse> responseObserver) {
-      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getListFamilyMembersMethod(), responseObserver);
-    }
-
-    /**
-     * <pre>
-     * Invites a new family member with a specified role (OWNER, MEMBER, VIEWER).
-     * </pre>
-     */
-    default void inviteFamilyMember(com.sorobanerp.pfm.v1.InviteFamilyMemberRequest request,
-        io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.InviteFamilyMemberResponse> responseObserver) {
-      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getInviteFamilyMemberMethod(), responseObserver);
-    }
-
-    /**
-     * <pre>
-     * Removes a member from the tenant's family account.
-     * </pre>
-     */
-    default void removeFamilyMember(com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest request,
-        io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse> responseObserver) {
-      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRemoveFamilyMemberMethod(), responseObserver);
     }
 
     /**
@@ -515,7 +392,7 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Retrieves user profile within the tenant.
+     * Retrieves the single-owner (PF or PJ) profile within the tenant.
      * </pre>
      */
     public void getUserProfile(com.sorobanerp.pfm.v1.GetUserProfileRequest request,
@@ -526,46 +403,13 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Updates user profile information.
+     * Updates the single-owner profile information.
      * </pre>
      */
     public void updateUserProfile(com.sorobanerp.pfm.v1.UpdateUserProfileRequest request,
         io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.UpdateUserProfileResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getUpdateUserProfileMethod(), getCallOptions()), request, responseObserver);
-    }
-
-    /**
-     * <pre>
-     * Lists all members within a tenant's family account.
-     * </pre>
-     */
-    public void listFamilyMembers(com.sorobanerp.pfm.v1.ListFamilyMembersRequest request,
-        io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.ListFamilyMembersResponse> responseObserver) {
-      io.grpc.stub.ClientCalls.asyncUnaryCall(
-          getChannel().newCall(getListFamilyMembersMethod(), getCallOptions()), request, responseObserver);
-    }
-
-    /**
-     * <pre>
-     * Invites a new family member with a specified role (OWNER, MEMBER, VIEWER).
-     * </pre>
-     */
-    public void inviteFamilyMember(com.sorobanerp.pfm.v1.InviteFamilyMemberRequest request,
-        io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.InviteFamilyMemberResponse> responseObserver) {
-      io.grpc.stub.ClientCalls.asyncUnaryCall(
-          getChannel().newCall(getInviteFamilyMemberMethod(), getCallOptions()), request, responseObserver);
-    }
-
-    /**
-     * <pre>
-     * Removes a member from the tenant's family account.
-     * </pre>
-     */
-    public void removeFamilyMember(com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest request,
-        io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse> responseObserver) {
-      io.grpc.stub.ClientCalls.asyncUnaryCall(
-          getChannel().newCall(getRemoveFamilyMemberMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
@@ -642,7 +486,7 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Retrieves user profile within the tenant.
+     * Retrieves the single-owner (PF or PJ) profile within the tenant.
      * </pre>
      */
     public com.sorobanerp.pfm.v1.GetUserProfileResponse getUserProfile(com.sorobanerp.pfm.v1.GetUserProfileRequest request) throws io.grpc.StatusException {
@@ -652,42 +496,12 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Updates user profile information.
+     * Updates the single-owner profile information.
      * </pre>
      */
     public com.sorobanerp.pfm.v1.UpdateUserProfileResponse updateUserProfile(com.sorobanerp.pfm.v1.UpdateUserProfileRequest request) throws io.grpc.StatusException {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getUpdateUserProfileMethod(), getCallOptions(), request);
-    }
-
-    /**
-     * <pre>
-     * Lists all members within a tenant's family account.
-     * </pre>
-     */
-    public com.sorobanerp.pfm.v1.ListFamilyMembersResponse listFamilyMembers(com.sorobanerp.pfm.v1.ListFamilyMembersRequest request) throws io.grpc.StatusException {
-      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
-          getChannel(), getListFamilyMembersMethod(), getCallOptions(), request);
-    }
-
-    /**
-     * <pre>
-     * Invites a new family member with a specified role (OWNER, MEMBER, VIEWER).
-     * </pre>
-     */
-    public com.sorobanerp.pfm.v1.InviteFamilyMemberResponse inviteFamilyMember(com.sorobanerp.pfm.v1.InviteFamilyMemberRequest request) throws io.grpc.StatusException {
-      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
-          getChannel(), getInviteFamilyMemberMethod(), getCallOptions(), request);
-    }
-
-    /**
-     * <pre>
-     * Removes a member from the tenant's family account.
-     * </pre>
-     */
-    public com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse removeFamilyMember(com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest request) throws io.grpc.StatusException {
-      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
-          getChannel(), getRemoveFamilyMemberMethod(), getCallOptions(), request);
     }
 
     /**
@@ -759,7 +573,7 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Retrieves user profile within the tenant.
+     * Retrieves the single-owner (PF or PJ) profile within the tenant.
      * </pre>
      */
     public com.sorobanerp.pfm.v1.GetUserProfileResponse getUserProfile(com.sorobanerp.pfm.v1.GetUserProfileRequest request) {
@@ -769,42 +583,12 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Updates user profile information.
+     * Updates the single-owner profile information.
      * </pre>
      */
     public com.sorobanerp.pfm.v1.UpdateUserProfileResponse updateUserProfile(com.sorobanerp.pfm.v1.UpdateUserProfileRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getUpdateUserProfileMethod(), getCallOptions(), request);
-    }
-
-    /**
-     * <pre>
-     * Lists all members within a tenant's family account.
-     * </pre>
-     */
-    public com.sorobanerp.pfm.v1.ListFamilyMembersResponse listFamilyMembers(com.sorobanerp.pfm.v1.ListFamilyMembersRequest request) {
-      return io.grpc.stub.ClientCalls.blockingUnaryCall(
-          getChannel(), getListFamilyMembersMethod(), getCallOptions(), request);
-    }
-
-    /**
-     * <pre>
-     * Invites a new family member with a specified role (OWNER, MEMBER, VIEWER).
-     * </pre>
-     */
-    public com.sorobanerp.pfm.v1.InviteFamilyMemberResponse inviteFamilyMember(com.sorobanerp.pfm.v1.InviteFamilyMemberRequest request) {
-      return io.grpc.stub.ClientCalls.blockingUnaryCall(
-          getChannel(), getInviteFamilyMemberMethod(), getCallOptions(), request);
-    }
-
-    /**
-     * <pre>
-     * Removes a member from the tenant's family account.
-     * </pre>
-     */
-    public com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse removeFamilyMember(com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest request) {
-      return io.grpc.stub.ClientCalls.blockingUnaryCall(
-          getChannel(), getRemoveFamilyMemberMethod(), getCallOptions(), request);
     }
 
     /**
@@ -876,7 +660,7 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Retrieves user profile within the tenant.
+     * Retrieves the single-owner (PF or PJ) profile within the tenant.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.sorobanerp.pfm.v1.GetUserProfileResponse> getUserProfile(
@@ -887,46 +671,13 @@ public final class UserProfileServiceGrpc {
 
     /**
      * <pre>
-     * Updates user profile information.
+     * Updates the single-owner profile information.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.sorobanerp.pfm.v1.UpdateUserProfileResponse> updateUserProfile(
         com.sorobanerp.pfm.v1.UpdateUserProfileRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getUpdateUserProfileMethod(), getCallOptions()), request);
-    }
-
-    /**
-     * <pre>
-     * Lists all members within a tenant's family account.
-     * </pre>
-     */
-    public com.google.common.util.concurrent.ListenableFuture<com.sorobanerp.pfm.v1.ListFamilyMembersResponse> listFamilyMembers(
-        com.sorobanerp.pfm.v1.ListFamilyMembersRequest request) {
-      return io.grpc.stub.ClientCalls.futureUnaryCall(
-          getChannel().newCall(getListFamilyMembersMethod(), getCallOptions()), request);
-    }
-
-    /**
-     * <pre>
-     * Invites a new family member with a specified role (OWNER, MEMBER, VIEWER).
-     * </pre>
-     */
-    public com.google.common.util.concurrent.ListenableFuture<com.sorobanerp.pfm.v1.InviteFamilyMemberResponse> inviteFamilyMember(
-        com.sorobanerp.pfm.v1.InviteFamilyMemberRequest request) {
-      return io.grpc.stub.ClientCalls.futureUnaryCall(
-          getChannel().newCall(getInviteFamilyMemberMethod(), getCallOptions()), request);
-    }
-
-    /**
-     * <pre>
-     * Removes a member from the tenant's family account.
-     * </pre>
-     */
-    public com.google.common.util.concurrent.ListenableFuture<com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse> removeFamilyMember(
-        com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest request) {
-      return io.grpc.stub.ClientCalls.futureUnaryCall(
-          getChannel().newCall(getRemoveFamilyMemberMethod(), getCallOptions()), request);
     }
 
     /**
@@ -987,14 +738,11 @@ public final class UserProfileServiceGrpc {
 
   private static final int METHODID_GET_USER_PROFILE = 0;
   private static final int METHODID_UPDATE_USER_PROFILE = 1;
-  private static final int METHODID_LIST_FAMILY_MEMBERS = 2;
-  private static final int METHODID_INVITE_FAMILY_MEMBER = 3;
-  private static final int METHODID_REMOVE_FAMILY_MEMBER = 4;
-  private static final int METHODID_GET_CATEGORY_BUDGETS = 5;
-  private static final int METHODID_SET_CATEGORY_BUDGET = 6;
-  private static final int METHODID_SET_CARD_PDF_PASSWORD = 7;
-  private static final int METHODID_EXPORT_USER_DATA = 8;
-  private static final int METHODID_REQUEST_CRYPTO_SHREDDING = 9;
+  private static final int METHODID_GET_CATEGORY_BUDGETS = 2;
+  private static final int METHODID_SET_CATEGORY_BUDGET = 3;
+  private static final int METHODID_SET_CARD_PDF_PASSWORD = 4;
+  private static final int METHODID_EXPORT_USER_DATA = 5;
+  private static final int METHODID_REQUEST_CRYPTO_SHREDDING = 6;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -1020,18 +768,6 @@ public final class UserProfileServiceGrpc {
         case METHODID_UPDATE_USER_PROFILE:
           serviceImpl.updateUserProfile((com.sorobanerp.pfm.v1.UpdateUserProfileRequest) request,
               (io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.UpdateUserProfileResponse>) responseObserver);
-          break;
-        case METHODID_LIST_FAMILY_MEMBERS:
-          serviceImpl.listFamilyMembers((com.sorobanerp.pfm.v1.ListFamilyMembersRequest) request,
-              (io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.ListFamilyMembersResponse>) responseObserver);
-          break;
-        case METHODID_INVITE_FAMILY_MEMBER:
-          serviceImpl.inviteFamilyMember((com.sorobanerp.pfm.v1.InviteFamilyMemberRequest) request,
-              (io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.InviteFamilyMemberResponse>) responseObserver);
-          break;
-        case METHODID_REMOVE_FAMILY_MEMBER:
-          serviceImpl.removeFamilyMember((com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest) request,
-              (io.grpc.stub.StreamObserver<com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse>) responseObserver);
           break;
         case METHODID_GET_CATEGORY_BUDGETS:
           serviceImpl.getCategoryBudgets((com.sorobanerp.pfm.v1.GetCategoryBudgetsRequest) request,
@@ -1085,27 +821,6 @@ public final class UserProfileServiceGrpc {
               com.sorobanerp.pfm.v1.UpdateUserProfileRequest,
               com.sorobanerp.pfm.v1.UpdateUserProfileResponse>(
                 service, METHODID_UPDATE_USER_PROFILE)))
-        .addMethod(
-          getListFamilyMembersMethod(),
-          io.grpc.stub.ServerCalls.asyncUnaryCall(
-            new MethodHandlers<
-              com.sorobanerp.pfm.v1.ListFamilyMembersRequest,
-              com.sorobanerp.pfm.v1.ListFamilyMembersResponse>(
-                service, METHODID_LIST_FAMILY_MEMBERS)))
-        .addMethod(
-          getInviteFamilyMemberMethod(),
-          io.grpc.stub.ServerCalls.asyncUnaryCall(
-            new MethodHandlers<
-              com.sorobanerp.pfm.v1.InviteFamilyMemberRequest,
-              com.sorobanerp.pfm.v1.InviteFamilyMemberResponse>(
-                service, METHODID_INVITE_FAMILY_MEMBER)))
-        .addMethod(
-          getRemoveFamilyMemberMethod(),
-          io.grpc.stub.ServerCalls.asyncUnaryCall(
-            new MethodHandlers<
-              com.sorobanerp.pfm.v1.RemoveFamilyMemberRequest,
-              com.sorobanerp.pfm.v1.RemoveFamilyMemberResponse>(
-                service, METHODID_REMOVE_FAMILY_MEMBER)))
         .addMethod(
           getGetCategoryBudgetsMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -1191,9 +906,6 @@ public final class UserProfileServiceGrpc {
               .setSchemaDescriptor(new UserProfileServiceFileDescriptorSupplier())
               .addMethod(getGetUserProfileMethod())
               .addMethod(getUpdateUserProfileMethod())
-              .addMethod(getListFamilyMembersMethod())
-              .addMethod(getInviteFamilyMemberMethod())
-              .addMethod(getRemoveFamilyMemberMethod())
               .addMethod(getGetCategoryBudgetsMethod())
               .addMethod(getSetCategoryBudgetMethod())
               .addMethod(getSetCardPdfPasswordMethod())

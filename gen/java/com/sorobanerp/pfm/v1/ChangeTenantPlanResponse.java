@@ -108,21 +108,10 @@ private static final long serialVersionUID = 0L;
     return result == null ? com.sorobanerp.pfm.v1.SubscriptionPlan.UNRECOGNIZED : result;
   }
 
-  public static final int MAX_MEMBERS_FIELD_NUMBER = 3;
-  private int maxMembers_ = 0;
-  /**
-   * <code>int32 max_members = 3 [json_name = "maxMembers"];</code>
-   * @return The maxMembers.
-   */
-  @java.lang.Override
-  public int getMaxMembers() {
-    return maxMembers_;
-  }
-
-  public static final int MAX_CARDS_FIELD_NUMBER = 4;
+  public static final int MAX_CARDS_FIELD_NUMBER = 3;
   private int maxCards_ = 0;
   /**
-   * <code>int32 max_cards = 4 [json_name = "maxCards"];</code>
+   * <code>int32 max_cards = 3 [json_name = "maxCards"];</code>
    * @return The maxCards.
    */
   @java.lang.Override
@@ -130,10 +119,10 @@ private static final long serialVersionUID = 0L;
     return maxCards_;
   }
 
-  public static final int MONTHLY_PDF_QUOTA_FIELD_NUMBER = 5;
+  public static final int MONTHLY_PDF_QUOTA_FIELD_NUMBER = 4;
   private int monthlyPdfQuota_ = 0;
   /**
-   * <code>int32 monthly_pdf_quota = 5 [json_name = "monthlyPdfQuota"];</code>
+   * <code>int32 monthly_pdf_quota = 4 [json_name = "monthlyPdfQuota"];</code>
    * @return The monthlyPdfQuota.
    */
   @java.lang.Override
@@ -141,11 +130,11 @@ private static final long serialVersionUID = 0L;
     return monthlyPdfQuota_;
   }
 
-  public static final int UPDATED_AT_FIELD_NUMBER = 6;
+  public static final int UPDATED_AT_FIELD_NUMBER = 5;
   @SuppressWarnings("serial")
   private volatile java.lang.Object updatedAt_ = "";
   /**
-   * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
    * @return The updatedAt.
    */
   @java.lang.Override
@@ -162,7 +151,7 @@ private static final long serialVersionUID = 0L;
     }
   }
   /**
-   * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
    * @return The bytes for updatedAt.
    */
   @java.lang.Override
@@ -200,17 +189,14 @@ private static final long serialVersionUID = 0L;
     if (plan_ != com.sorobanerp.pfm.v1.SubscriptionPlan.SUBSCRIPTION_PLAN_UNSPECIFIED.getNumber()) {
       output.writeEnum(2, plan_);
     }
-    if (maxMembers_ != 0) {
-      output.writeInt32(3, maxMembers_);
-    }
     if (maxCards_ != 0) {
-      output.writeInt32(4, maxCards_);
+      output.writeInt32(3, maxCards_);
     }
     if (monthlyPdfQuota_ != 0) {
-      output.writeInt32(5, monthlyPdfQuota_);
+      output.writeInt32(4, monthlyPdfQuota_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(updatedAt_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 6, updatedAt_);
+      com.google.protobuf.GeneratedMessage.writeString(output, 5, updatedAt_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -223,20 +209,16 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeEnumSize(2, plan_);
     }
-    if (maxMembers_ != 0) {
-      size += com.google.protobuf.CodedOutputStream
-        .computeInt32Size(3, maxMembers_);
-    }
     if (maxCards_ != 0) {
       size += com.google.protobuf.CodedOutputStream
-        .computeInt32Size(4, maxCards_);
+        .computeInt32Size(3, maxCards_);
     }
     if (monthlyPdfQuota_ != 0) {
       size += com.google.protobuf.CodedOutputStream
-        .computeInt32Size(5, monthlyPdfQuota_);
+        .computeInt32Size(4, monthlyPdfQuota_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(updatedAt_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(6, updatedAt_);
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(5, updatedAt_);
     }
     return size;
   }
@@ -265,8 +247,6 @@ private static final long serialVersionUID = 0L;
     if (!getTenantId()
         .equals(other.getTenantId())) return false;
     if (plan_ != other.plan_) return false;
-    if (getMaxMembers()
-        != other.getMaxMembers()) return false;
     if (getMaxCards()
         != other.getMaxCards()) return false;
     if (getMonthlyPdfQuota()
@@ -288,8 +268,6 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getTenantId().hashCode();
     hash = (37 * hash) + PLAN_FIELD_NUMBER;
     hash = (53 * hash) + plan_;
-    hash = (37 * hash) + MAX_MEMBERS_FIELD_NUMBER;
-    hash = (53 * hash) + getMaxMembers();
     hash = (37 * hash) + MAX_CARDS_FIELD_NUMBER;
     hash = (53 * hash) + getMaxCards();
     hash = (37 * hash) + MONTHLY_PDF_QUOTA_FIELD_NUMBER;
@@ -429,7 +407,6 @@ private static final long serialVersionUID = 0L;
       bitField0_ = 0;
       tenantId_ = "";
       plan_ = 0;
-      maxMembers_ = 0;
       maxCards_ = 0;
       monthlyPdfQuota_ = 0;
       updatedAt_ = "";
@@ -473,15 +450,12 @@ private static final long serialVersionUID = 0L;
         result.plan_ = plan_;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.maxMembers_ = maxMembers_;
-      }
-      if (((from_bitField0_ & 0x00000008) != 0)) {
         result.maxCards_ = maxCards_;
       }
-      if (((from_bitField0_ & 0x00000010) != 0)) {
+      if (((from_bitField0_ & 0x00000008) != 0)) {
         result.monthlyPdfQuota_ = monthlyPdfQuota_;
       }
-      if (((from_bitField0_ & 0x00000020) != 0)) {
+      if (((from_bitField0_ & 0x00000010) != 0)) {
         result.updatedAt_ = updatedAt_;
       }
     }
@@ -506,9 +480,6 @@ private static final long serialVersionUID = 0L;
       if (other.plan_ != 0) {
         setPlanValue(other.getPlanValue());
       }
-      if (other.getMaxMembers() != 0) {
-        setMaxMembers(other.getMaxMembers());
-      }
       if (other.getMaxCards() != 0) {
         setMaxCards(other.getMaxCards());
       }
@@ -517,7 +488,7 @@ private static final long serialVersionUID = 0L;
       }
       if (!other.getUpdatedAt().isEmpty()) {
         updatedAt_ = other.updatedAt_;
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000010;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -555,25 +526,20 @@ private static final long serialVersionUID = 0L;
               break;
             } // case 16
             case 24: {
-              maxMembers_ = input.readInt32();
+              maxCards_ = input.readInt32();
               bitField0_ |= 0x00000004;
               break;
             } // case 24
             case 32: {
-              maxCards_ = input.readInt32();
+              monthlyPdfQuota_ = input.readInt32();
               bitField0_ |= 0x00000008;
               break;
             } // case 32
-            case 40: {
-              monthlyPdfQuota_ = input.readInt32();
+            case 42: {
+              updatedAt_ = input.readStringRequireUtf8();
               bitField0_ |= 0x00000010;
               break;
-            } // case 40
-            case 50: {
-              updatedAt_ = input.readStringRequireUtf8();
-              bitField0_ |= 0x00000020;
-              break;
-            } // case 50
+            } // case 42
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -715,41 +681,9 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private int maxMembers_ ;
-    /**
-     * <code>int32 max_members = 3 [json_name = "maxMembers"];</code>
-     * @return The maxMembers.
-     */
-    @java.lang.Override
-    public int getMaxMembers() {
-      return maxMembers_;
-    }
-    /**
-     * <code>int32 max_members = 3 [json_name = "maxMembers"];</code>
-     * @param value The maxMembers to set.
-     * @return This builder for chaining.
-     */
-    public Builder setMaxMembers(int value) {
-
-      maxMembers_ = value;
-      bitField0_ |= 0x00000004;
-      onChanged();
-      return this;
-    }
-    /**
-     * <code>int32 max_members = 3 [json_name = "maxMembers"];</code>
-     * @return This builder for chaining.
-     */
-    public Builder clearMaxMembers() {
-      bitField0_ = (bitField0_ & ~0x00000004);
-      maxMembers_ = 0;
-      onChanged();
-      return this;
-    }
-
     private int maxCards_ ;
     /**
-     * <code>int32 max_cards = 4 [json_name = "maxCards"];</code>
+     * <code>int32 max_cards = 3 [json_name = "maxCards"];</code>
      * @return The maxCards.
      */
     @java.lang.Override
@@ -757,23 +691,23 @@ private static final long serialVersionUID = 0L;
       return maxCards_;
     }
     /**
-     * <code>int32 max_cards = 4 [json_name = "maxCards"];</code>
+     * <code>int32 max_cards = 3 [json_name = "maxCards"];</code>
      * @param value The maxCards to set.
      * @return This builder for chaining.
      */
     public Builder setMaxCards(int value) {
 
       maxCards_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
     /**
-     * <code>int32 max_cards = 4 [json_name = "maxCards"];</code>
+     * <code>int32 max_cards = 3 [json_name = "maxCards"];</code>
      * @return This builder for chaining.
      */
     public Builder clearMaxCards() {
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       maxCards_ = 0;
       onChanged();
       return this;
@@ -781,7 +715,7 @@ private static final long serialVersionUID = 0L;
 
     private int monthlyPdfQuota_ ;
     /**
-     * <code>int32 monthly_pdf_quota = 5 [json_name = "monthlyPdfQuota"];</code>
+     * <code>int32 monthly_pdf_quota = 4 [json_name = "monthlyPdfQuota"];</code>
      * @return The monthlyPdfQuota.
      */
     @java.lang.Override
@@ -789,23 +723,23 @@ private static final long serialVersionUID = 0L;
       return monthlyPdfQuota_;
     }
     /**
-     * <code>int32 monthly_pdf_quota = 5 [json_name = "monthlyPdfQuota"];</code>
+     * <code>int32 monthly_pdf_quota = 4 [json_name = "monthlyPdfQuota"];</code>
      * @param value The monthlyPdfQuota to set.
      * @return This builder for chaining.
      */
     public Builder setMonthlyPdfQuota(int value) {
 
       monthlyPdfQuota_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
     /**
-     * <code>int32 monthly_pdf_quota = 5 [json_name = "monthlyPdfQuota"];</code>
+     * <code>int32 monthly_pdf_quota = 4 [json_name = "monthlyPdfQuota"];</code>
      * @return This builder for chaining.
      */
     public Builder clearMonthlyPdfQuota() {
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000008);
       monthlyPdfQuota_ = 0;
       onChanged();
       return this;
@@ -813,7 +747,7 @@ private static final long serialVersionUID = 0L;
 
     private java.lang.Object updatedAt_ = "";
     /**
-     * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+     * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
      * @return The updatedAt.
      */
     public java.lang.String getUpdatedAt() {
@@ -829,7 +763,7 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
-     * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+     * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
      * @return The bytes for updatedAt.
      */
     public com.google.protobuf.ByteString
@@ -846,7 +780,7 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
-     * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+     * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
      * @param value The updatedAt to set.
      * @return This builder for chaining.
      */
@@ -854,22 +788,22 @@ private static final long serialVersionUID = 0L;
         java.lang.String value) {
       java.util.Objects.requireNonNull(value);
       updatedAt_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
     /**
-     * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+     * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
      * @return This builder for chaining.
      */
     public Builder clearUpdatedAt() {
       updatedAt_ = getDefaultInstance().getUpdatedAt();
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000010);
       onChanged();
       return this;
     }
     /**
-     * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+     * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
      * @param value The bytes for updatedAt to set.
      * @return This builder for chaining.
      */
@@ -878,7 +812,7 @@ private static final long serialVersionUID = 0L;
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
       updatedAt_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }

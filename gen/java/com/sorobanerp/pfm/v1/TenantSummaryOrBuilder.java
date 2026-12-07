@@ -23,82 +23,111 @@ public interface TenantSummaryOrBuilder extends
       getTenantIdBytes();
 
   /**
-   * <code>string name = 2 [json_name = "name"];</code>
-   * @return The name.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The ownerUserId.
    */
-  java.lang.String getName();
+  java.lang.String getOwnerUserId();
   /**
-   * <code>string name = 2 [json_name = "name"];</code>
-   * @return The bytes for name.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The bytes for ownerUserId.
    */
   com.google.protobuf.ByteString
-      getNameBytes();
+      getOwnerUserIdBytes();
 
   /**
-   * <code>.pfm.v1.SubscriptionPlan plan = 3 [json_name = "plan"];</code>
+   * <code>.pfm.v1.AccountHolderType holder_type = 3 [json_name = "holderType"];</code>
+   * @return The enum numeric value on the wire for holderType.
+   */
+  int getHolderTypeValue();
+  /**
+   * <code>.pfm.v1.AccountHolderType holder_type = 3 [json_name = "holderType"];</code>
+   * @return The holderType.
+   */
+  com.sorobanerp.pfm.v1.AccountHolderType getHolderType();
+
+  /**
+   * <code>string document_hash = 4 [json_name = "documentHash"];</code>
+   * @return The documentHash.
+   */
+  java.lang.String getDocumentHash();
+  /**
+   * <code>string document_hash = 4 [json_name = "documentHash"];</code>
+   * @return The bytes for documentHash.
+   */
+  com.google.protobuf.ByteString
+      getDocumentHashBytes();
+
+  /**
+   * <code>string display_name = 5 [json_name = "displayName"];</code>
+   * @return The displayName.
+   */
+  java.lang.String getDisplayName();
+  /**
+   * <code>string display_name = 5 [json_name = "displayName"];</code>
+   * @return The bytes for displayName.
+   */
+  com.google.protobuf.ByteString
+      getDisplayNameBytes();
+
+  /**
+   * <code>.pfm.v1.SubscriptionPlan plan = 6 [json_name = "plan"];</code>
    * @return The enum numeric value on the wire for plan.
    */
   int getPlanValue();
   /**
-   * <code>.pfm.v1.SubscriptionPlan plan = 3 [json_name = "plan"];</code>
+   * <code>.pfm.v1.SubscriptionPlan plan = 6 [json_name = "plan"];</code>
    * @return The plan.
    */
   com.sorobanerp.pfm.v1.SubscriptionPlan getPlan();
 
   /**
-   * <code>.pfm.v1.SubscriptionStatus status = 4 [json_name = "status"];</code>
+   * <code>.pfm.v1.SubscriptionStatus status = 7 [json_name = "status"];</code>
    * @return The enum numeric value on the wire for status.
    */
   int getStatusValue();
   /**
-   * <code>.pfm.v1.SubscriptionStatus status = 4 [json_name = "status"];</code>
+   * <code>.pfm.v1.SubscriptionStatus status = 7 [json_name = "status"];</code>
    * @return The status.
    */
   com.sorobanerp.pfm.v1.SubscriptionStatus getStatus();
 
   /**
-   * <code>int32 max_members = 5 [json_name = "maxMembers"];</code>
-   * @return The maxMembers.
-   */
-  int getMaxMembers();
-
-  /**
-   * <code>int32 max_cards = 6 [json_name = "maxCards"];</code>
+   * <code>int32 max_cards = 8 [json_name = "maxCards"];</code>
    * @return The maxCards.
    */
   int getMaxCards();
 
   /**
-   * <code>int32 monthly_pdf_quota = 7 [json_name = "monthlyPdfQuota"];</code>
+   * <code>int32 monthly_pdf_quota = 9 [json_name = "monthlyPdfQuota"];</code>
    * @return The monthlyPdfQuota.
    */
   int getMonthlyPdfQuota();
 
   /**
-   * <code>int32 used_pdf_quota = 8 [json_name = "usedPdfQuota"];</code>
+   * <code>int32 used_pdf_quota = 10 [json_name = "usedPdfQuota"];</code>
    * @return The usedPdfQuota.
    */
   int getUsedPdfQuota();
 
   /**
-   * <code>string created_at = 9 [json_name = "createdAt"];</code>
+   * <code>string created_at = 11 [json_name = "createdAt"];</code>
    * @return The createdAt.
    */
   java.lang.String getCreatedAt();
   /**
-   * <code>string created_at = 9 [json_name = "createdAt"];</code>
+   * <code>string created_at = 11 [json_name = "createdAt"];</code>
    * @return The bytes for createdAt.
    */
   com.google.protobuf.ByteString
       getCreatedAtBytes();
 
   /**
-   * <code>string updated_at = 10 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 12 [json_name = "updatedAt"];</code>
    * @return The updatedAt.
    */
   java.lang.String getUpdatedAt();
   /**
-   * <code>string updated_at = 10 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 12 [json_name = "updatedAt"];</code>
    * @return The bytes for updatedAt.
    */
   com.google.protobuf.ByteString

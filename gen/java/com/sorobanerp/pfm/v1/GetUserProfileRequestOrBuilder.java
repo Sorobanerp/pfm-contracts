@@ -23,14 +23,14 @@ public interface GetUserProfileRequestOrBuilder extends
       getTenantIdBytes();
 
   /**
-   * <code>string user_id = 2 [json_name = "userId"];</code>
-   * @return The userId.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The ownerUserId.
    */
-  java.lang.String getUserId();
+  java.lang.String getOwnerUserId();
   /**
-   * <code>string user_id = 2 [json_name = "userId"];</code>
-   * @return The bytes for userId.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The bytes for ownerUserId.
    */
   com.google.protobuf.ByteString
-      getUserIdBytes();
+      getOwnerUserIdBytes();
 }

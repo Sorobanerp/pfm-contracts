@@ -34,30 +34,24 @@ public interface ChangeTenantPlanResponseOrBuilder extends
   com.sorobanerp.pfm.v1.SubscriptionPlan getPlan();
 
   /**
-   * <code>int32 max_members = 3 [json_name = "maxMembers"];</code>
-   * @return The maxMembers.
-   */
-  int getMaxMembers();
-
-  /**
-   * <code>int32 max_cards = 4 [json_name = "maxCards"];</code>
+   * <code>int32 max_cards = 3 [json_name = "maxCards"];</code>
    * @return The maxCards.
    */
   int getMaxCards();
 
   /**
-   * <code>int32 monthly_pdf_quota = 5 [json_name = "monthlyPdfQuota"];</code>
+   * <code>int32 monthly_pdf_quota = 4 [json_name = "monthlyPdfQuota"];</code>
    * @return The monthlyPdfQuota.
    */
   int getMonthlyPdfQuota();
 
   /**
-   * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
    * @return The updatedAt.
    */
   java.lang.String getUpdatedAt();
   /**
-   * <code>string updated_at = 6 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 5 [json_name = "updatedAt"];</code>
    * @return The bytes for updatedAt.
    */
   com.google.protobuf.ByteString

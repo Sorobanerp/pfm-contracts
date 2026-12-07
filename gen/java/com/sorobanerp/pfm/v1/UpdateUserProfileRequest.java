@@ -29,8 +29,9 @@ private static final long serialVersionUID = 0L;
   }
   private UpdateUserProfileRequest() {
     tenantId_ = "";
-    userId_ = "";
-    fullName_ = "";
+    ownerUserId_ = "";
+    displayName_ = "";
+    holderType_ = 0;
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor
@@ -90,82 +91,100 @@ private static final long serialVersionUID = 0L;
     }
   }
 
-  public static final int USER_ID_FIELD_NUMBER = 2;
+  public static final int OWNER_USER_ID_FIELD_NUMBER = 2;
   @SuppressWarnings("serial")
-  private volatile java.lang.Object userId_ = "";
+  private volatile java.lang.Object ownerUserId_ = "";
   /**
-   * <code>string user_id = 2 [json_name = "userId"];</code>
-   * @return The userId.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The ownerUserId.
    */
   @java.lang.Override
-  public java.lang.String getUserId() {
-    java.lang.Object ref = userId_;
+  public java.lang.String getOwnerUserId() {
+    java.lang.Object ref = ownerUserId_;
     if (ref instanceof java.lang.String) {
       return (java.lang.String) ref;
     } else {
       com.google.protobuf.ByteString bs = 
           (com.google.protobuf.ByteString) ref;
       java.lang.String s = bs.toStringUtf8();
-      userId_ = s;
+      ownerUserId_ = s;
       return s;
     }
   }
   /**
-   * <code>string user_id = 2 [json_name = "userId"];</code>
-   * @return The bytes for userId.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The bytes for ownerUserId.
    */
   @java.lang.Override
   public com.google.protobuf.ByteString
-      getUserIdBytes() {
-    java.lang.Object ref = userId_;
+      getOwnerUserIdBytes() {
+    java.lang.Object ref = ownerUserId_;
     if (ref instanceof java.lang.String) {
       com.google.protobuf.ByteString b = 
           com.google.protobuf.ByteString.copyFromUtf8(
               (java.lang.String) ref);
-      userId_ = b;
+      ownerUserId_ = b;
       return b;
     } else {
       return (com.google.protobuf.ByteString) ref;
     }
   }
 
-  public static final int FULL_NAME_FIELD_NUMBER = 3;
+  public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
   @SuppressWarnings("serial")
-  private volatile java.lang.Object fullName_ = "";
+  private volatile java.lang.Object displayName_ = "";
   /**
-   * <code>string full_name = 3 [json_name = "fullName"];</code>
-   * @return The fullName.
+   * <code>string display_name = 3 [json_name = "displayName"];</code>
+   * @return The displayName.
    */
   @java.lang.Override
-  public java.lang.String getFullName() {
-    java.lang.Object ref = fullName_;
+  public java.lang.String getDisplayName() {
+    java.lang.Object ref = displayName_;
     if (ref instanceof java.lang.String) {
       return (java.lang.String) ref;
     } else {
       com.google.protobuf.ByteString bs = 
           (com.google.protobuf.ByteString) ref;
       java.lang.String s = bs.toStringUtf8();
-      fullName_ = s;
+      displayName_ = s;
       return s;
     }
   }
   /**
-   * <code>string full_name = 3 [json_name = "fullName"];</code>
-   * @return The bytes for fullName.
+   * <code>string display_name = 3 [json_name = "displayName"];</code>
+   * @return The bytes for displayName.
    */
   @java.lang.Override
   public com.google.protobuf.ByteString
-      getFullNameBytes() {
-    java.lang.Object ref = fullName_;
+      getDisplayNameBytes() {
+    java.lang.Object ref = displayName_;
     if (ref instanceof java.lang.String) {
       com.google.protobuf.ByteString b = 
           com.google.protobuf.ByteString.copyFromUtf8(
               (java.lang.String) ref);
-      fullName_ = b;
+      displayName_ = b;
       return b;
     } else {
       return (com.google.protobuf.ByteString) ref;
     }
+  }
+
+  public static final int HOLDER_TYPE_FIELD_NUMBER = 4;
+  private int holderType_ = 0;
+  /**
+   * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+   * @return The enum numeric value on the wire for holderType.
+   */
+  @java.lang.Override public int getHolderTypeValue() {
+    return holderType_;
+  }
+  /**
+   * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+   * @return The holderType.
+   */
+  @java.lang.Override public com.sorobanerp.pfm.v1.AccountHolderType getHolderType() {
+    com.sorobanerp.pfm.v1.AccountHolderType result = com.sorobanerp.pfm.v1.AccountHolderType.forNumber(holderType_);
+    return result == null ? com.sorobanerp.pfm.v1.AccountHolderType.UNRECOGNIZED : result;
   }
 
   private byte memoizedIsInitialized = -1;
@@ -185,11 +204,14 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(tenantId_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, tenantId_);
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 2, userId_);
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ownerUserId_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, ownerUserId_);
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(fullName_)) {
-      com.google.protobuf.GeneratedMessage.writeString(output, 3, fullName_);
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 3, displayName_);
+    }
+    if (holderType_ != com.sorobanerp.pfm.v1.AccountHolderType.ACCOUNT_HOLDER_TYPE_UNSPECIFIED.getNumber()) {
+      output.writeEnum(4, holderType_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -198,11 +220,15 @@ private static final long serialVersionUID = 0L;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(tenantId_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, tenantId_);
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(userId_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, userId_);
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ownerUserId_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, ownerUserId_);
     }
-    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(fullName_)) {
-      size += com.google.protobuf.GeneratedMessage.computeStringSize(3, fullName_);
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(3, displayName_);
+    }
+    if (holderType_ != com.sorobanerp.pfm.v1.AccountHolderType.ACCOUNT_HOLDER_TYPE_UNSPECIFIED.getNumber()) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeEnumSize(4, holderType_);
     }
     return size;
   }
@@ -230,10 +256,11 @@ private static final long serialVersionUID = 0L;
 
     if (!getTenantId()
         .equals(other.getTenantId())) return false;
-    if (!getUserId()
-        .equals(other.getUserId())) return false;
-    if (!getFullName()
-        .equals(other.getFullName())) return false;
+    if (!getOwnerUserId()
+        .equals(other.getOwnerUserId())) return false;
+    if (!getDisplayName()
+        .equals(other.getDisplayName())) return false;
+    if (holderType_ != other.holderType_) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -247,10 +274,12 @@ private static final long serialVersionUID = 0L;
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + TENANT_ID_FIELD_NUMBER;
     hash = (53 * hash) + getTenantId().hashCode();
-    hash = (37 * hash) + USER_ID_FIELD_NUMBER;
-    hash = (53 * hash) + getUserId().hashCode();
-    hash = (37 * hash) + FULL_NAME_FIELD_NUMBER;
-    hash = (53 * hash) + getFullName().hashCode();
+    hash = (37 * hash) + OWNER_USER_ID_FIELD_NUMBER;
+    hash = (53 * hash) + getOwnerUserId().hashCode();
+    hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
+    hash = (53 * hash) + getDisplayName().hashCode();
+    hash = (37 * hash) + HOLDER_TYPE_FIELD_NUMBER;
+    hash = (53 * hash) + holderType_;
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -383,8 +412,9 @@ private static final long serialVersionUID = 0L;
       super.clear();
       bitField0_ = 0;
       tenantId_ = "";
-      userId_ = "";
-      fullName_ = "";
+      ownerUserId_ = "";
+      displayName_ = "";
+      holderType_ = 0;
       return this;
     }
 
@@ -422,10 +452,13 @@ private static final long serialVersionUID = 0L;
         result.tenantId_ = tenantId_;
       }
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.userId_ = userId_;
+        result.ownerUserId_ = ownerUserId_;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.fullName_ = fullName_;
+        result.displayName_ = displayName_;
+      }
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.holderType_ = holderType_;
       }
     }
 
@@ -446,15 +479,18 @@ private static final long serialVersionUID = 0L;
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (!other.getUserId().isEmpty()) {
-        userId_ = other.userId_;
+      if (!other.getOwnerUserId().isEmpty()) {
+        ownerUserId_ = other.ownerUserId_;
         bitField0_ |= 0x00000002;
         onChanged();
       }
-      if (!other.getFullName().isEmpty()) {
-        fullName_ = other.fullName_;
+      if (!other.getDisplayName().isEmpty()) {
+        displayName_ = other.displayName_;
         bitField0_ |= 0x00000004;
         onChanged();
+      }
+      if (other.holderType_ != 0) {
+        setHolderTypeValue(other.getHolderTypeValue());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -486,15 +522,20 @@ private static final long serialVersionUID = 0L;
               break;
             } // case 10
             case 18: {
-              userId_ = input.readStringRequireUtf8();
+              ownerUserId_ = input.readStringRequireUtf8();
               bitField0_ |= 0x00000002;
               break;
             } // case 18
             case 26: {
-              fullName_ = input.readStringRequireUtf8();
+              displayName_ = input.readStringRequireUtf8();
               bitField0_ |= 0x00000004;
               break;
             } // case 26
+            case 32: {
+              holderType_ = input.readEnum();
+              bitField0_ |= 0x00000008;
+              break;
+            } // case 32
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -584,146 +625,198 @@ private static final long serialVersionUID = 0L;
       return this;
     }
 
-    private java.lang.Object userId_ = "";
+    private java.lang.Object ownerUserId_ = "";
     /**
-     * <code>string user_id = 2 [json_name = "userId"];</code>
-     * @return The userId.
+     * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+     * @return The ownerUserId.
      */
-    public java.lang.String getUserId() {
-      java.lang.Object ref = userId_;
+    public java.lang.String getOwnerUserId() {
+      java.lang.Object ref = ownerUserId_;
       if (!(ref instanceof java.lang.String)) {
         com.google.protobuf.ByteString bs =
             (com.google.protobuf.ByteString) ref;
         java.lang.String s = bs.toStringUtf8();
-        userId_ = s;
+        ownerUserId_ = s;
         return s;
       } else {
         return (java.lang.String) ref;
       }
     }
     /**
-     * <code>string user_id = 2 [json_name = "userId"];</code>
-     * @return The bytes for userId.
+     * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+     * @return The bytes for ownerUserId.
      */
     public com.google.protobuf.ByteString
-        getUserIdBytes() {
-      java.lang.Object ref = userId_;
+        getOwnerUserIdBytes() {
+      java.lang.Object ref = ownerUserId_;
       if (ref instanceof String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (java.lang.String) ref);
-        userId_ = b;
+        ownerUserId_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
     /**
-     * <code>string user_id = 2 [json_name = "userId"];</code>
-     * @param value The userId to set.
+     * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+     * @param value The ownerUserId to set.
      * @return This builder for chaining.
      */
-    public Builder setUserId(
+    public Builder setOwnerUserId(
         java.lang.String value) {
       java.util.Objects.requireNonNull(value);
-      userId_ = value;
+      ownerUserId_ = value;
       bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
     /**
-     * <code>string user_id = 2 [json_name = "userId"];</code>
+     * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
      * @return This builder for chaining.
      */
-    public Builder clearUserId() {
-      userId_ = getDefaultInstance().getUserId();
+    public Builder clearOwnerUserId() {
+      ownerUserId_ = getDefaultInstance().getOwnerUserId();
       bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
     /**
-     * <code>string user_id = 2 [json_name = "userId"];</code>
-     * @param value The bytes for userId to set.
+     * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+     * @param value The bytes for ownerUserId to set.
      * @return This builder for chaining.
      */
-    public Builder setUserIdBytes(
+    public Builder setOwnerUserIdBytes(
         com.google.protobuf.ByteString value) {
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
-      userId_ = value;
+      ownerUserId_ = value;
       bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
 
-    private java.lang.Object fullName_ = "";
+    private java.lang.Object displayName_ = "";
     /**
-     * <code>string full_name = 3 [json_name = "fullName"];</code>
-     * @return The fullName.
+     * <code>string display_name = 3 [json_name = "displayName"];</code>
+     * @return The displayName.
      */
-    public java.lang.String getFullName() {
-      java.lang.Object ref = fullName_;
+    public java.lang.String getDisplayName() {
+      java.lang.Object ref = displayName_;
       if (!(ref instanceof java.lang.String)) {
         com.google.protobuf.ByteString bs =
             (com.google.protobuf.ByteString) ref;
         java.lang.String s = bs.toStringUtf8();
-        fullName_ = s;
+        displayName_ = s;
         return s;
       } else {
         return (java.lang.String) ref;
       }
     }
     /**
-     * <code>string full_name = 3 [json_name = "fullName"];</code>
-     * @return The bytes for fullName.
+     * <code>string display_name = 3 [json_name = "displayName"];</code>
+     * @return The bytes for displayName.
      */
     public com.google.protobuf.ByteString
-        getFullNameBytes() {
-      java.lang.Object ref = fullName_;
+        getDisplayNameBytes() {
+      java.lang.Object ref = displayName_;
       if (ref instanceof String) {
         com.google.protobuf.ByteString b = 
             com.google.protobuf.ByteString.copyFromUtf8(
                 (java.lang.String) ref);
-        fullName_ = b;
+        displayName_ = b;
         return b;
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
     }
     /**
-     * <code>string full_name = 3 [json_name = "fullName"];</code>
-     * @param value The fullName to set.
+     * <code>string display_name = 3 [json_name = "displayName"];</code>
+     * @param value The displayName to set.
      * @return This builder for chaining.
      */
-    public Builder setFullName(
+    public Builder setDisplayName(
         java.lang.String value) {
       java.util.Objects.requireNonNull(value);
-      fullName_ = value;
+      displayName_ = value;
       bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
     /**
-     * <code>string full_name = 3 [json_name = "fullName"];</code>
+     * <code>string display_name = 3 [json_name = "displayName"];</code>
      * @return This builder for chaining.
      */
-    public Builder clearFullName() {
-      fullName_ = getDefaultInstance().getFullName();
+    public Builder clearDisplayName() {
+      displayName_ = getDefaultInstance().getDisplayName();
       bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
     /**
-     * <code>string full_name = 3 [json_name = "fullName"];</code>
-     * @param value The bytes for fullName to set.
+     * <code>string display_name = 3 [json_name = "displayName"];</code>
+     * @param value The bytes for displayName to set.
      * @return This builder for chaining.
      */
-    public Builder setFullNameBytes(
+    public Builder setDisplayNameBytes(
         com.google.protobuf.ByteString value) {
       java.util.Objects.requireNonNull(value);
       checkByteStringIsUtf8(value);
-      fullName_ = value;
+      displayName_ = value;
       bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    private int holderType_ = 0;
+    /**
+     * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+     * @return The enum numeric value on the wire for holderType.
+     */
+    @java.lang.Override public int getHolderTypeValue() {
+      return holderType_;
+    }
+    /**
+     * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+     * @param value The enum numeric value on the wire for holderType to set.
+     * @return This builder for chaining.
+     */
+    public Builder setHolderTypeValue(int value) {
+      holderType_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+     * @return The holderType.
+     */
+    @java.lang.Override
+    public com.sorobanerp.pfm.v1.AccountHolderType getHolderType() {
+      com.sorobanerp.pfm.v1.AccountHolderType result = com.sorobanerp.pfm.v1.AccountHolderType.forNumber(holderType_);
+      return result == null ? com.sorobanerp.pfm.v1.AccountHolderType.UNRECOGNIZED : result;
+    }
+    /**
+     * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+     * @param value The holderType to set.
+     * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+     * @return This builder for chaining.
+     */
+    public Builder setHolderType(com.sorobanerp.pfm.v1.AccountHolderType value) {
+      java.util.Objects.requireNonNull(value);
+      bitField0_ |= 0x00000008;
+      holderType_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>.pfm.v1.AccountHolderType holder_type = 4 [json_name = "holderType"];</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearHolderType() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      holderType_ = 0;
       onChanged();
       return this;
     }

@@ -11,95 +11,119 @@ public interface UserProfileOrBuilder extends
     com.google.protobuf.MessageOrBuilder {
 
   /**
-   * <code>string user_id = 1 [json_name = "userId"];</code>
-   * @return The userId.
-   */
-  java.lang.String getUserId();
-  /**
-   * <code>string user_id = 1 [json_name = "userId"];</code>
-   * @return The bytes for userId.
-   */
-  com.google.protobuf.ByteString
-      getUserIdBytes();
-
-  /**
-   * <code>string tenant_id = 2 [json_name = "tenantId"];</code>
+   * <code>string tenant_id = 1 [json_name = "tenantId"];</code>
    * @return The tenantId.
    */
   java.lang.String getTenantId();
   /**
-   * <code>string tenant_id = 2 [json_name = "tenantId"];</code>
+   * <code>string tenant_id = 1 [json_name = "tenantId"];</code>
    * @return The bytes for tenantId.
    */
   com.google.protobuf.ByteString
       getTenantIdBytes();
 
   /**
-   * <code>string full_name = 3 [json_name = "fullName"];</code>
-   * @return The fullName.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The ownerUserId.
    */
-  java.lang.String getFullName();
+  java.lang.String getOwnerUserId();
   /**
-   * <code>string full_name = 3 [json_name = "fullName"];</code>
-   * @return The bytes for fullName.
+   * <code>string owner_user_id = 2 [json_name = "ownerUserId"];</code>
+   * @return The bytes for ownerUserId.
    */
   com.google.protobuf.ByteString
-      getFullNameBytes();
+      getOwnerUserIdBytes();
 
   /**
-   * <code>string email = 4 [json_name = "email"];</code>
+   * <code>.pfm.v1.AccountHolderType holder_type = 3 [json_name = "holderType"];</code>
+   * @return The enum numeric value on the wire for holderType.
+   */
+  int getHolderTypeValue();
+  /**
+   * <code>.pfm.v1.AccountHolderType holder_type = 3 [json_name = "holderType"];</code>
+   * @return The holderType.
+   */
+  com.sorobanerp.pfm.v1.AccountHolderType getHolderType();
+
+  /**
+   * <code>string document_hash = 4 [json_name = "documentHash"];</code>
+   * @return The documentHash.
+   */
+  java.lang.String getDocumentHash();
+  /**
+   * <code>string document_hash = 4 [json_name = "documentHash"];</code>
+   * @return The bytes for documentHash.
+   */
+  com.google.protobuf.ByteString
+      getDocumentHashBytes();
+
+  /**
+   * <code>string display_name = 5 [json_name = "displayName"];</code>
+   * @return The displayName.
+   */
+  java.lang.String getDisplayName();
+  /**
+   * <code>string display_name = 5 [json_name = "displayName"];</code>
+   * @return The bytes for displayName.
+   */
+  com.google.protobuf.ByteString
+      getDisplayNameBytes();
+
+  /**
+   * <code>string email = 6 [json_name = "email"];</code>
    * @return The email.
    */
   java.lang.String getEmail();
   /**
-   * <code>string email = 4 [json_name = "email"];</code>
+   * <code>string email = 6 [json_name = "email"];</code>
    * @return The bytes for email.
    */
   com.google.protobuf.ByteString
       getEmailBytes();
 
   /**
-   * <code>.pfm.v1.FamilyRole role = 5 [json_name = "role"];</code>
-   * @return The enum numeric value on the wire for role.
+   * <code>string plan = 7 [json_name = "plan"];</code>
+   * @return The plan.
    */
-  int getRoleValue();
+  java.lang.String getPlan();
   /**
-   * <code>.pfm.v1.FamilyRole role = 5 [json_name = "role"];</code>
-   * @return The role.
-   */
-  com.sorobanerp.pfm.v1.FamilyRole getRole();
-
-  /**
-   * <code>string spending_allowance = 6 [json_name = "spendingAllowance"];</code>
-   * @return The spendingAllowance.
-   */
-  java.lang.String getSpendingAllowance();
-  /**
-   * <code>string spending_allowance = 6 [json_name = "spendingAllowance"];</code>
-   * @return The bytes for spendingAllowance.
+   * <code>string plan = 7 [json_name = "plan"];</code>
+   * @return The bytes for plan.
    */
   com.google.protobuf.ByteString
-      getSpendingAllowanceBytes();
+      getPlanBytes();
 
   /**
-   * <code>string created_at = 7 [json_name = "createdAt"];</code>
+   * <code>string status = 8 [json_name = "status"];</code>
+   * @return The status.
+   */
+  java.lang.String getStatus();
+  /**
+   * <code>string status = 8 [json_name = "status"];</code>
+   * @return The bytes for status.
+   */
+  com.google.protobuf.ByteString
+      getStatusBytes();
+
+  /**
+   * <code>string created_at = 9 [json_name = "createdAt"];</code>
    * @return The createdAt.
    */
   java.lang.String getCreatedAt();
   /**
-   * <code>string created_at = 7 [json_name = "createdAt"];</code>
+   * <code>string created_at = 9 [json_name = "createdAt"];</code>
    * @return The bytes for createdAt.
    */
   com.google.protobuf.ByteString
       getCreatedAtBytes();
 
   /**
-   * <code>string updated_at = 8 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 10 [json_name = "updatedAt"];</code>
    * @return The updatedAt.
    */
   java.lang.String getUpdatedAt();
   /**
-   * <code>string updated_at = 8 [json_name = "updatedAt"];</code>
+   * <code>string updated_at = 10 [json_name = "updatedAt"];</code>
    * @return The bytes for updatedAt.
    */
   com.google.protobuf.ByteString
